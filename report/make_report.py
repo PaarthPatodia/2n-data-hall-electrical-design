@@ -85,7 +85,7 @@ p(f"Hand calculations reproduce pandapower exactly at four buses. At the 13.8 kV
 start(6,'Evidence and verification boundaries')
 p('The editable one-line, Electrical_Schedules.xlsx and eight one-second traces carry the same load basis. The workbook reports two utility transformers, eight PDU transformers, feeder and protective-device candidates, and two separately identified branch circuits for each of forty racks. Its thermal checks and fuel formulas recalculate when their inputs change.')
 p('Manufacturer inputs','sub')
-p('Carrier 30RB AHRI tables and 30RB-27PD, p.48, supply the thermal, electrical and branch-circuit reference ratings. Vertiv Liebert CW Tables 2.1 and 2.7 supply coil and fan data. Eaton 9395XC manual Table 6 gives UPS wiring limits. Caterpillar D1250 GC package performance EM7601 supplies standby kVA and diesel consumption. The source registers in design/ contain the documents and links.')
+p('Carrier 30RB AHRI tables [1] and 30RB-27PD, p.48 [2], supply the thermal, electrical and branch-circuit reference ratings. Vertiv Liebert CW Tables 2.1 and 2.7 [3] supply coil and fan data. The Eaton 9395XC manual, Table 6 [4], gives UPS ratings and wiring limits. EnerSys DataSafe HX discharge data [5] set the battery basis. Caterpillar D1250 GC product data and package performance EM7601 [6, 7] supply standby kVA and diesel consumption. Busway, ATS, pump and conductor references [8-11], the site design temperature [12] and the electrical code [13] complete the inputs. The fault study follows IEC 60909-0 [14] with a US first-cycle hand check [15], using pandapower [16]. Full references are on page 7 and in design/sources.md.')
 p('Single points of failure that remain','sub')
 style.add(ParagraphStyle('cell',fontName='Helvetica',fontSize=9,leading=11.5,textColor=colors.HexColor('#223842')))
 spof=[['Shared element','Effect if it fails','Mitigation to evaluate'],
@@ -98,6 +98,30 @@ p('What still controls a real installation','sub')
 p('Obtain actual utility fault current and X/R, transformer impedance and tolerances, generator decrement curves, UPS inverter/bypass fault behavior, and equipment withstand ratings. Complete short-circuit duty, time-current coordination, bus differential zones, ground-fault protection and breaker-failure logic for every operating mode. The one-line is an editable concept drawing. The section-fault cases assume successful isolation and transfer.')
 p('Check selected coil and pump curves, chiller restart and minimum-flow guarantees, tank stratification, ATS transfer gaps, drive ride-through and controls power. Simulated steady kW and one-second energy balances cannot demonstrate subsecond voltage or frequency recovery. Obtain chiller starting kVA, generator step-load acceptance and UPS rectifier walk-in response.')
 p('Massachusetts uses the 2026 electrical code with state amendments. Verify installation details, conductor derating, emergency-load classification, motor circuits, protection, neutral and grounding arrangements and fuel permits against the project site before procurement. The portfolio study gives preliminary sizing and scenario results.')
+
+refs=[
+ ('Carrier, 30RB air-cooled liquid chillers, AHRI rating tables.','https://www.carrier.com/marine-offshore/en/worldwide/products/chillers/air-cooled-chillers/30rb/'),
+ ('Carrier, 30RB-27PD Product Data, p.48 (size 210 electrical data).','https://www.shareddocs.com/hvac/docs/1005/public/07/30rb-27pd.pdf'),
+ ('Vertiv, Liebert CW System Design Manual, Tables 2.1 and 2.7.','https://www.vertiv.com/49c67b/globalassets/products/thermal-management/room-cooling/liebert-cw-system-design-manual_00.pdf'),
+ ('Eaton, 9395XC 1200-1500 kVA UPS Installation and Operation Manual 164001079.','https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/power-xpert-9395/9395xc/manuals/eaton-9395xc-1200-1500-io-p-164001079.pdf'),
+ ('EnerSys, DataSafe HX range summary (12HX505-FR discharge table).','https://www.enersys.com/496ec6/globalassets/documents/product-documentation/datasafe/hx/amer/EN-RS-AMER-DS-HX.pdf'),
+ ('Caterpillar, D1250 GC diesel generator set, US product data.','https://h-cpc.cat.com/cmms/v2?cid=402&f=product&gid=18260932&it=product&lid=en&nc=1&pid=114082&sc=US'),
+ ('Caterpillar, D1250 GC package performance data EM7601 (standby, 60 Hz).',None),
+ ('Eaton, Pow-R-Way III Busway Design Guide DG017002EN.','https://www.eaton.com/content/dam/eaton/products/design-guides---consultant-audience/eaton-busway-pow-r-way-design-guide-dg017002en.pdf'),
+ ('ASCO, 7000 Series service-entrance ATS technical documents.','https://www.se.com/us/en/work/support/product-support/technical-documents/7000-series/asco-7000-series-service-entrance/'),
+ ('Armstrong Fluid Technology, 4300 vertical in-line pumps.','https://armstrongfluidtechnology.com/products/4300-vertical-in-line-pumps'),
+ ('Southwire, SIMpull THHN/THWN-2 copper building wire specification.','https://www.southwire.com/wire-cable/building-wire/simpull-sup-sup-thhn-thwn-2-copper/p/SPEC10000'),
+ ('ENERGY STAR, Design Temperature Limit Reference Guide (2019 ed.), Hampshire County, MA.','https://www.energystar.gov/sites/default/files/asset/document/Design%20Temperature%20Limit%20Reference%20Guide%20%282019%20Ed%29%20-%20ENERGY%20STAR%20Certified%20Homes_Rev10.pdf'),
+ ('Commonwealth of Massachusetts, Massachusetts Electrical Code, 527 CMR 12.00 (NFPA 70 with amendments).','https://www.mass.gov/info-details/massachusetts-electrical-code'),
+ ('IEC 60909-0:2016, Short-circuit currents in three-phase a.c. systems, Part 0: Calculation of currents.',None),
+ ('IEEE Std 551-2006 (Violet Book), Recommended Practice for Calculating AC Short-Circuit Currents in Industrial and Commercial Power Systems.',None),
+ ('L. Thurner et al., "pandapower: An Open-Source Python Tool for Convenient Modeling, Analysis, and Optimization of Electric Power Systems," IEEE Trans. Power Systems, vol. 33, no. 6, pp. 6510-6521, 2018.','https://doi.org/10.1109/TPWRS.2018.2829021'),
+]
+start(7,'References')
+p('Equipment data are manufacturer catalog or manual values used as preliminary candidates. Study assumptions (impedances, cable lengths, restart times, generator reactance) are stated where they are used and are not taken from these sources.')
+style.add(ParagraphStyle('ref',fontName='Helvetica',fontSize=8.8,leading=11.6,textColor=colors.HexColor('#223842'),leftIndent=20,firstLineIndent=-20,spaceAfter=5))
+for i,(t,u) in enumerate(refs,1):
+    items.append(Paragraph(f'[{i}]&nbsp;&nbsp;{t}'+(f' <link href="{u}" color="#11756f">{u.replace("&","&amp;")}</link>' if u else ''),style['ref']))
 def footer(c,d):
     c.setFillColor(colors.HexColor('#53727c'));c.setFont('Helvetica',8);c.drawString(45,26,'1 MW DATA HALL   /   HYPOTHETICAL STUDENT DESIGN   /   NOT PE REVIEWED OR STAMPED');c.drawRightString(565,26,str(d.page))
 SimpleDocTemplate(str(root/'report/Design_Report.pdf'),pagesize=letter,rightMargin=45,leftMargin=45,topMargin=42,bottomMargin=44).build(items,onFirstPage=footer,onLaterPages=footer)

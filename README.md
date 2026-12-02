@@ -20,7 +20,7 @@ This project answers that question with a complete preliminary electrical design
 | Fuel | 15,000 L gives 24.6 h at the full recovery peak, about 28.5 h at the sustained two-chiller load |
 | Outage simulation | Full IT and cooling through a utility loss, either generator-bus fault with the spare available, and a running-generator trip. The double contingency (bus fault plus spare unavailable) runs on batteries for 1,200 s and is reported, not hidden |
 
-Start with the [design report](report/Design_Report.pdf) (6 pages) and the [one-line drawing set](drawings/One_Line_Set_RevD.pdf) (3 sheets, ANSI D).
+Start with the [design report](report/Design_Report.pdf) (7 pages, references on page 7) and the [one-line drawing set](drawings/One_Line_Set_RevD.pdf) (3 sheets, ANSI D).
 
 ## Figures
 
