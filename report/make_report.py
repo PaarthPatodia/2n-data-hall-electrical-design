@@ -36,7 +36,7 @@ def tab(data,widths):
     table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#193f53')),('TEXTCOLOR',(0,0),(-1,0),colors.white),('FONTNAME',(0,0),(-1,0),'Helvetica-Bold'),('FONTSIZE',(0,0),(-1,-1),9.5),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#eef4f5')]),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
     items.extend([table,Spacer(1,10)])
 start(1,'Why the cooling budget doubled')
-p('Hypothetical design for learning. This is a student portfolio study of an imaginary site. It has not been reviewed, approved or stamped by a licensed Professional Engineer and must not be used for construction, procurement or permitting.','note')
+p('Hypothetical design. This is a design study of a hypothetical site. It has not been reviewed, approved or stamped by a licensed Professional Engineer and must not be used for construction, procurement or permitting.','note')
 p('A one-megawatt hall has forty 25 kW racks. The original brief allowed 300 kW for cooling. Sizing the actual loads exposed a shortfall before a pump or room fan was counted: two reference Carrier packages alone draw 478.6 kW at their catalog rating.')
 tab([['Full-duty electrical load','Calculation','kW'],['Outdoor chillers','2 × 239.3','478.6'],['Indoor room fans','11 × 10.0','110.0'],['Primary pumps','2 × 29.6 L/s at 100 kPa','8.7'],['Secondary pump','59.2 L/s at 200 kPa','17.4'],['Cooling controls','Allowance','3.0'],['Total','Mechanical UPS losses counted separately',f'{b.cooling:.1f}']],[154,236,65])
 p('This changes which equipment needs batteries. Keeping the compressors on batteries would add nearly half a megawatt. A chilled-water tank lets two smaller, independent mechanical UPS systems carry the fans, circulation and controls while the generators start.')
@@ -97,7 +97,7 @@ p('The electrical paths are now independent; these shared mechanical and control
 p('What still controls a real installation','sub')
 p('Obtain actual utility fault current and X/R, transformer impedance and tolerances, generator decrement curves, UPS inverter/bypass fault behavior, and equipment withstand ratings. Complete short-circuit duty, time-current coordination, bus differential zones, ground-fault protection and breaker-failure logic for every operating mode. The one-line is an editable concept drawing. The section-fault cases assume successful isolation and transfer.')
 p('Check selected coil and pump curves, chiller restart and minimum-flow guarantees, tank stratification, ATS transfer gaps, drive ride-through and controls power. Simulated steady kW and one-second energy balances cannot demonstrate subsecond voltage or frequency recovery. Obtain chiller starting kVA, generator step-load acceptance and UPS rectifier walk-in response.')
-p('Massachusetts uses the 2026 electrical code with state amendments. Verify installation details, conductor derating, emergency-load classification, motor circuits, protection, neutral and grounding arrangements and fuel permits against the project site before procurement. The portfolio study gives preliminary sizing and scenario results.')
+p('Massachusetts uses the 2026 electrical code with state amendments. Verify installation details, conductor derating, emergency-load classification, motor circuits, protection, neutral and grounding arrangements and fuel permits against the project site before procurement. This study gives preliminary sizing and scenario results.')
 
 refs=[
  ('Carrier, 30RB air-cooled liquid chillers, AHRI rating tables.','https://www.carrier.com/marine-offshore/en/worldwide/products/chillers/air-cooled-chillers/30rb/'),
@@ -123,5 +123,5 @@ style.add(ParagraphStyle('ref',fontName='Helvetica',fontSize=8.8,leading=11.6,te
 for i,(t,u) in enumerate(refs,1):
     items.append(Paragraph(f'[{i}]&nbsp;&nbsp;{t}'+(f' <link href="{u}" color="#11756f">{u.replace("&","&amp;")}</link>' if u else ''),style['ref']))
 def footer(c,d):
-    c.setFillColor(colors.HexColor('#53727c'));c.setFont('Helvetica',8);c.drawString(45,26,'1 MW DATA HALL   /   HYPOTHETICAL STUDENT DESIGN   /   NOT PE REVIEWED OR STAMPED');c.drawRightString(565,26,str(d.page))
+    c.setFillColor(colors.HexColor('#53727c'));c.setFont('Helvetica',8);c.drawString(45,26,'1 MW DATA HALL   /   HYPOTHETICAL DESIGN   /   NOT PE REVIEWED OR STAMPED');c.drawRightString(565,26,str(d.page))
 SimpleDocTemplate(str(root/'report/Design_Report.pdf'),pagesize=letter,rightMargin=45,leftMargin=45,topMargin=42,bottomMargin=44).build(items,onFirstPage=footer,onLaterPages=footer)

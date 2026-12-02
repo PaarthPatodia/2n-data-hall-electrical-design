@@ -1,6 +1,6 @@
 # Data Hall Project: 1 MW Data Hall Electrical Design
 
-> **Hypothetical design for learning.** This is a student portfolio study of an imaginary site in Amherst, MA. It has not been reviewed, approved or stamped by a licensed Professional Engineer and must not be used for construction, procurement or permitting. Equipment ratings are preliminary candidates pending vendor and utility data.
+> **Hypothetical design.** This is a design study of a hypothetical site in Amherst, MA. It has not been reviewed, approved or stamped by a licensed Professional Engineer and must not be used for construction, procurement or permitting. Equipment ratings are preliminary candidates pending vendor and utility data.
 
 **How do you keep a 1 MW data hall powered and cooled when a utility feed or a piece of equipment fails?**
 
@@ -96,4 +96,4 @@ The DWG files in `drawings/` were saved from the DXF sheets in AutoCAD and are n
 
 ## License
 
-Code is released under the MIT License (see [LICENSE](LICENSE)). The design documents, drawings and report are a hypothetical, unstamped student design and carry the same not-for-construction disclaimer as above.
+Code is released under the MIT License (see [LICENSE](LICENSE)). The design documents, drawings and report describe a hypothetical, unstamped design and carry the same not-for-construction disclaimer as above.

@@ -362,9 +362,9 @@ def title_block(doc):
     # rows, from top
     y = hgt
     # Preparer
-    t('PORTFOLIO DESIGN STUDY', cx, y - 0.30, 0.15, TA.MIDDLE_CENTER, True)
+    t('ELECTRICAL DESIGN STUDY', cx, y - 0.30, 0.15, TA.MIDDLE_CENTER, True)
     t('ELECTRICAL ENGINEERING, UMASS AMHERST', cx, y - 0.55, 0.085, TA.MIDDLE_CENTER)
-    t('STUDENT PROJECT', cx, y - 0.72, 0.085, TA.MIDDLE_CENTER)
+    t('INDEPENDENT PROJECT', cx, y - 0.72, 0.085, TA.MIDDLE_CENTER)
     y -= 0.95
     tb.add_line((0, y), (wdt, y), dxfattribs=a)
     # Project
@@ -380,7 +380,7 @@ def title_block(doc):
     tb.add_lwpolyline([(0.1, y - 0.1), (wdt - 0.1, y - 0.1), (wdt - 0.1, y - dh + 0.1), (0.1, y - dh + 0.1)],
                       close=True, dxfattribs={**a, 'const_width': 0.03})
     rows = ['HYPOTHETICAL DESIGN', 'NOT FOR CONSTRUCTION', '',
-            'Student portfolio study of an imaginary', 'site. Not reviewed, approved or stamped',
+            'Design study of a hypothetical site.', 'Not reviewed, approved or stamped',
             'by a licensed Professional Engineer.', 'Do not use for construction, procurement',
             'or permitting. Ratings are preliminary', 'candidates pending vendor and utility data.']
     yy = y - 0.35
@@ -409,7 +409,7 @@ def title_block(doc):
     y -= 0.26
     tb.add_line((0, y), (wdt, y), dxfattribs=a)
     top_rev = y + 0.26
-    rev_rows = [('0', DATE, 'ISSUED FOR PORTFOLIO REVIEW')]
+    rev_rows = [('0', DATE, 'ISSUED FOR REVIEW')]
     for i in range(5):
         if i < len(rev_rows):
             rv, dt, ds = rev_rows[i]
@@ -1015,7 +1015,7 @@ def sheet_e001():
     xn, yn = 15.6, 20.4
     S.text('GENERAL NOTES', xn, yn, 0.17, TA.BOTTOM_LEFT, 'E-ANNO-TITL', True)
     notes = [
-        'This drawing set is a hypothetical design prepared as a student portfolio study. It has not been reviewed, '
+        'This drawing set is a hypothetical design study. It has not been reviewed, '
         'approved or stamped by a licensed Professional Engineer and must not be used for construction, procurement or permitting.',
         'Ratings, conductors and protective devices are taken from the project sources: design/basis.py, '
         'workbook/Electrical_Schedules.xlsx and study/results/. The generator script drawings/draw_cad.py reads these files '
