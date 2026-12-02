@@ -1,4 +1,4 @@
-"""Rev D steady-state load flow and three-phase fault study (pandapower).
+"""Data Hall Project steady-state load flow and three-phase fault study (pandapower).
 
 Run from any directory:  python study/network_study.py
 Writes CSV results to study/results/. Requires pandapower (see requirements.txt).

@@ -3,7 +3,7 @@ import {Workbook,SpreadsheetFile} from '@oai/artifact-tool';
 const wb=Workbook.create();
 function sheet(name,headers,rows,widths){
  const s=wb.worksheets.add(name);s.showGridLines=false;
- s.getRange('A1').values=[['DATA HALL  /  REV D     '+name]];
+ s.getRange('A1').values=[['DATA HALL PROJECT     '+name]];
  s.getRange('A1').format.font={name:'Arial',size:15,bold:true,color:'#183C52'};
  s.getRangeByIndexes(2,0,1,headers.length).values=[headers];
  const top=s.getRangeByIndexes(2,0,1,headers.length);
@@ -59,7 +59,7 @@ sheet('Review',['Item','Basis and remaining engineering check'],[
  ['Dual feeds','For each local ATS repeat the listed feeder on BOTH source inputs plus one load-side run. Quantity counts equipment groups.'],
  ['Grounding','TX neutral grounding, generator separately derived status and switching poles depend on neutral scheme. Engineer this before selecting ATS poles.'],
  ['Protection','Thermal OK does not establish interrupting duty, selectivity, arc flash or ATS withstand. Obtain source and device curves.'],
- ['Fault screen','Rev D study (study/network_study.py): worst 480 V duty 55.9 kA at TX secondary, 500 MVA utility, incl. 4 x FLA motor allowance, vs candidate 65 kA gear. Replaces the 52.3 kA infinite-source screen. Assumed impedances; verify with utility and vendor data.'],
+ ['Fault screen','Network study (study/network_study.py): worst 480 V duty 55.9 kA at TX secondary, 500 MVA utility, incl. 4 x FLA motor allowance, vs candidate 65 kA gear. Replaces the 52.3 kA infinite-source screen. Assumed impedances; verify with utility and vendor data.'],
  ['Rack drop','Balanced three-phase, 30 m assumed one-way, R/X = 1.65/0.16 ohm/km. Check actual path length, harmonics and cumulative drop.'],
  ['Mechanical','Confirm MCA/MOCP, inrush, overload relay and VFD bypass for each selected machine. 480 V source must meet equipment terminal limits.'],
  ['Battery circuits','DC disconnect and string conductors depend on battery fault current, endpoint and approved cabinet arrangement.'],

@@ -1,4 +1,4 @@
-# Rev D | Operating design
+# Data Hall Project | Operating design
 
 Two separate 13.8 kV connections feed TX-A/B and the normal inputs of MAIN-ATS-A/B. Emergency inputs come from separate generator section feeders GF-A/B. Both main switches use interlocked open transition. Do not parallel utility with generation. The A and B 480 V load buses have no tie. Each carries the full surviving-path obligation. Dual-cord racks use separate IT UPS outputs, with same-path static bypass. Each path has four 480-to-415Y/240 V PDU transformers serving ten racks each.
 

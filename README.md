@@ -1,4 +1,4 @@
-# 1 MW Data Hall Electrical Design (Revision D)
+# Data Hall Project: 1 MW Data Hall Electrical Design
 
 > **Hypothetical design for learning.** This is a student portfolio study of an imaginary site in Amherst, MA. It has not been reviewed, approved or stamped by a licensed Professional Engineer and must not be used for construction, procurement or permitting. Equipment ratings are preliminary candidates pending vendor and utility data.
 
@@ -20,7 +20,7 @@ This project answers that question with a complete preliminary electrical design
 | Fuel | 15,000 L gives 24.6 h at the full recovery peak, about 28.5 h at the sustained two-chiller load |
 | Outage simulation | Full IT and cooling through a utility loss, either generator-bus fault with the spare available, and a running-generator trip. The double contingency (bus fault plus spare unavailable) runs on batteries for 1,200 s and is reported, not hidden |
 
-Start with the [design report](report/Design_Report.pdf) (7 pages, references on page 7) and the [one-line drawing set](drawings/One_Line_Set_RevD.pdf) (3 sheets, ANSI D).
+Start with the [design report](report/Design_Report.pdf) (7 pages, references on page 7) and the [one-line drawing set](drawings/One_Line_Set.pdf) (3 sheets, ANSI D).
 
 ## Figures
 
@@ -78,7 +78,7 @@ python simulation/simulate.py       # regenerate the eight outage traces and sum
 python simulation/check_cases.py    # audit traces: machine states, shedding, energy conservation
 python study/network_study.py       # load flow and fault study -> study/results/
 python report/make_report.py        # rebuild report/Design_Report.pdf (after the two steps above)
-python drawings/draw_cad.py         # rebuild the DXF sheets and One_Line_Set_RevD.pdf
+python drawings/draw_cad.py         # rebuild the DXF sheets and One_Line_Set.pdf
 python -m pytest -q                 # all regression tests
 ```
 

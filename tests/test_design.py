@@ -1,4 +1,4 @@
-"""Regression tests for Rev D. Run from the project root: python -m pytest -q"""
+"""Regression tests for the Data Hall Project. Run from the project root: python -m pytest -q"""
 import csv, subprocess, sys
 from pathlib import Path
 import pytest

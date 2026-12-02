@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461377.207696759
+2461377.2536805556
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461377.207696759
+2461377.2536805556
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{CA0052FA-B8BC-485B-88A0-14F288A3E50F}
+{D12FF301-0DD7-4306-A4A0-2B574ECF4DB5}
   9
 $VERSIONGUID
   2
-{734561E8-4A4B-4EB4-927A-F5B425D827AB}
+{CC74CEAB-AEB9-46BA-AFFF-045C1B87941A}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -7659,7 +7659,7 @@ AcDbText
  40
 0.085
   1
-REVISION D DESIGN BASIS
+DATA HALL PROJECT
   7
 DH-STD
  41
@@ -8471,7 +8471,7 @@ AcDbText
  40
 0.075
   1
-D
+0
   7
 DH-STD
  41
@@ -14427,19 +14427,19 @@ AcDbMText
   3
 \W0.75;1.  This drawing set is a hypothetical design prepared as a student portfolio study. It has not been reviewed, approved or stamped by a licensed Professional Engineer and must not be used for construction, procurement or permitting.\P2.  Ratin
   3
-gs, conductors and protective devices are taken from Revision D: design/basis.py, workbook/Electrical_Schedules.xlsx and study/results/. The generator script drawings/draw_cad.py reads these files directly, so the drawings stay in step with the calcu
+gs, conductors and protective devices are taken from the project sources: design/basis.py, workbook/Electrical_Schedules.xlsx and study/results/. The generator script drawings/draw_cad.py reads these files directly, so the drawings stay in step with 
   3
-lations.\P3.  All ratings are preliminary candidates. Final selections need utility fault data, vendor submittals, time-current coordination, arc-flash and withstand studies.\P4.  Electrical system: 2 x 13.8 kV utility services, 2 x 2,500 kVA transfo
+the calculations.\P3.  All ratings are preliminary candidates. Final selections need utility fault data, vendor submittals, time-current coordination, arc-flash and withstand studies.\P4.  Electrical system: 2 x 13.8 kV utility services, 2 x 2,500 kV
   3
-rmers, three 1,250 kW diesel sets on a sectionalized 480 V generator bus, two independent 480 V paths (A and B) with no tie. Dual-corded racks take one cord from each path.\P5.  Conductors are copper, 75 C terminations, 30 C ambient, one parallel set
+A transformers, three 1,250 kW diesel sets on a sectionalized 480 V generator bus, two independent 480 V paths (A and B) with no tie. Dual-corded racks take one cord from each path.\P5.  Conductors are copper, 75 C terminations, 30 C ambient, one par
   3
- per raceway. Repeat each listed ATS feeder on both source inputs plus one load-side run.\P6.  Fault tags show the highest three-phase duty from study/network_study.py over 100, 250 and 500 MVA utility strength and the two-generator case, with a firs
+allel set per raceway. Repeat each listed ATS feeder on both source inputs plus one load-side run.\P6.  Fault tags show the highest three-phase duty from study/network_study.py over 100, 250 and 500 MVA utility strength and the two-generator case, wi
   3
-t-cycle motor allowance. Inverter-fed fault current is not modeled.\P7.  Neutral grounding, separately derived system status, ATS pole count, equipment grounding conductors and raceway sizes are not yet engineered and are not shown.\P8.  Code basis f
+th a first-cycle motor allowance. Inverter-fed fault current is not modeled.\P7.  Neutral grounding, separately derived system status, ATS pole count, equipment grounding conductors and raceway sizes are not yet engineered and are not shown.\P8.  Cod
   3
-or later review: Massachusetts Electrical Code, 527 CMR 12.00 (NEC 2026 with amendments).\P9.  Shared elements that remain single points of failure: cooling controls panel, chilled-water tank and headers, generator controls and bulk fuel storage. See
+e basis for later review: Massachusetts Electrical Code, 527 CMR 12.00 (NEC 2026 with amendments).\P9.  Shared elements that remain single points of failure: cooling controls panel, chilled-water tank and headers, generator controls and bulk fuel sto
   1
- design/design.md.
+rage. See design/design.md.
   7
 DH-STD
  44
@@ -14465,7 +14465,7 @@ AcDbText
  40
 0.125
   1
-DESIGN SUMMARY (values computed from Rev D sources at build time)
+DESIGN SUMMARY (values computed from project sources at build time)
   7
 DH-BOLD
  41
@@ -18807,7 +18807,7 @@ AcDbText
  40
 0.36
   1
-D
+0
   7
 DH-BOLD
  41
@@ -20035,7 +20035,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-02T04:59:05.579490+00:00
+1.4.5 @ 2026-12-02T06:05:18.666880+00:00
   0
 VISUALSTYLE
   5
@@ -26725,7 +26725,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-02T04:59:05.594199+00:00
+1.4.5 @ 2026-12-02T06:05:18.679612+00:00
   0
 ENDSEC
   0

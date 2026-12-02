@@ -1,4 +1,4 @@
-"""Rev D engineering assumptions, SI units; stand-alone standard library."""
+"""Data Hall Project engineering assumptions, SI units; stand-alone standard library."""
 from math import sqrt
 rack_count, rack_kw = 40, 25
 it_output = rack_count*rack_kw/0.985

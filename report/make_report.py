@@ -30,7 +30,7 @@ items=[]
 def p(s,n='p'):items.append(Paragraph(s,style[n]))
 def start(i,title):
     if i>1:items.append(PageBreak())
-    p('ELECTRICAL DESIGN STUDY   /   REV D     •     AMHERST, MASSACHUSETTS','k');p(title,'h')
+    p('DATA HALL PROJECT   /   ELECTRICAL DESIGN STUDY     •     AMHERST, MASSACHUSETTS','k');p(title,'h')
 def tab(data,widths):
     table=Table(data,colWidths=widths,hAlign='LEFT')
     table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#193f53')),('TEXTCOLOR',(0,0),(-1,0),colors.white),('FONTNAME',(0,0),(-1,0),'Helvetica-Bold'),('FONTSIZE',(0,0),(-1,-1),9.5),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#eef4f5')]),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
@@ -66,7 +66,7 @@ p('Where the battery energy goes','sub')
 tab([['No full generator pickup','IT UPS A / B load','First unmet IT'],['Both UPS outputs healthy','508 / 508 kW','1,200 s'],['A downstream output also isolated','0 / 1,015 kW','600 s']],[205,155,100])
 p('Each IT bank provides 169.2 kWh usable AC at the modeled end of life. Each mechanical bank provides 21.7 kWh; its share changes from 65.2 to 130.4 kW on loss of the other output. With both paths healthy and the spare unavailable, chilled water runs out at 614 s, before the electrical energy is exhausted. These are electrical autonomy bounds, conditional on full constant load. The room-temperature response after a thermal shortfall is outside this model.')
 start(5,'Load flow and fault duty')
-p('A pandapower model of Revision D (study/network_study.py) solves five operating cases and a three-phase fault at every bus: 2 x 13.8 kV, the 480 V source, UPS, cooling and support buses, 8 PDU secondaries and all 80 rack branches. UPS units are split for load flow and placed in bypass for faults, the bounding mode. Impedances, lengths, generator reactance (X\'\'d = 0.15) and breaker ratings are assumptions.')
+p('A pandapower model of the design (study/network_study.py) solves five operating cases and a three-phase fault at every bus: 2 x 13.8 kV, the 480 V source, UPS, cooling and support buses, 8 PDU secondaries and all 80 rack branches. UPS units are split for load flow and placed in bypass for faults, the bounding mode. Impedances, lengths, generator reactance (X\'\'d = 0.15) and breaker ratings are assumptions.')
 name={'utility_normal':'Utility, both paths','utility_A_out_recovery':'Utility B only, recovery peak','generator_normal_recovery':'Two sets, recovery peak','generator_GA_locked_out_recovery':'GA locked out, two sets on GB','generator_one_set_after_trip_shed':'One set after trip, shed'}
 tab([['Operating case','Source kW','Lowest bus V','Max loading','Generator']]+[[name[r['scenario']],f"{float(r['source_kw']):,.0f}",f"{float(r['min_bus_vm_pu']):.3f} pu",f"{float(r['max_branch_loading_percent']):.0f}%",(f"{r['generator_loading_percent']}% of {r['generator_sets']} set(s)" if r['generator_sets'] else '')] for r in lf],[170,62,78,70,121])
 def worst(case,kv):

@@ -1,11 +1,11 @@
-"""Rev D one-line drawing set, written as AutoCAD-native DXF with ezdxf.
+"""Data Hall Project one-line drawing set, written as AutoCAD-native DXF with ezdxf.
 
 Sheets (ANSI D, 34 x 22 in, drawing units = inches, plotted 1:1):
   E-001  Symbols, abbreviations, general notes and design summary
   E-101  Single-line diagram: utility services, generation and 480 V switchboards
   E-102  Single-line diagram: UPS, rack distribution and cooling
 
-Every rating comes from the Rev D sources at build time:
+Every rating comes from the project sources at build time:
   design/basis.py                      demand, generator and battery figures
   workbook/Electrical_Schedules.xlsx   feeders, breakers and conductors
   study/results/fault_currents.csv     maximum three-phase fault duty per bus
@@ -30,7 +30,7 @@ OUT = Path(os.environ.get('DH_OUT', Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / 'design'))
 import basis as b  # noqa: E402
 
-REV, DATE = 'D', '2026-12-02'
+REV, DATE = '0', '2026-12-02'
 
 # ------------------------------------------------------------------ source data
 wb = openpyxl.load_workbook(ROOT / 'workbook' / 'Electrical_Schedules.xlsx', data_only=False)
@@ -371,7 +371,7 @@ def title_block(doc):
     t('PROJECT', 0.12, y - 0.18, 0.07)
     t('1 MW DATA HALL', 0.12, y - 0.45, 0.17, bold=True)
     t('ELECTRICAL POWER SYSTEM', 0.12, y - 0.72, 0.11, bold=True)
-    t('REVISION D DESIGN BASIS', 0.12, y - 0.92, 0.085)
+    t('DATA HALL PROJECT', 0.12, y - 0.92, 0.085)
     t('AMHERST, MA (HYPOTHETICAL SITE)', 0.12, y - 1.10, 0.085)
     y -= 1.30
     tb.add_line((0, y), (wdt, y), dxfattribs=a)
@@ -409,7 +409,7 @@ def title_block(doc):
     y -= 0.26
     tb.add_line((0, y), (wdt, y), dxfattribs=a)
     top_rev = y + 0.26
-    rev_rows = [('D', DATE, 'ISSUED FOR PORTFOLIO REVIEW')]
+    rev_rows = [('0', DATE, 'ISSUED FOR PORTFOLIO REVIEW')]
     for i in range(5):
         if i < len(rev_rows):
             rv, dt, ds = rev_rows[i]
@@ -904,7 +904,7 @@ def sheet_e102():
     return S
 
 
-def render(paths, pdf_name='One_Line_Set_RevD.pdf', png=False):
+def render(paths, pdf_name='One_Line_Set.pdf', png=False):
     """Plot each DXF model space to a 34 x 22 in vector PDF page (monochrome), merge the set."""
     import pymupdf as fitz
     from ezdxf.addons.drawing import Frontend, RenderContext, config, layout, pymupdf
@@ -1017,7 +1017,7 @@ def sheet_e001():
     notes = [
         'This drawing set is a hypothetical design prepared as a student portfolio study. It has not been reviewed, '
         'approved or stamped by a licensed Professional Engineer and must not be used for construction, procurement or permitting.',
-        'Ratings, conductors and protective devices are taken from Revision D: design/basis.py, '
+        'Ratings, conductors and protective devices are taken from the project sources: design/basis.py, '
         'workbook/Electrical_Schedules.xlsx and study/results/. The generator script drawings/draw_cad.py reads these files '
         'directly, so the drawings stay in step with the calculations.',
         'All ratings are preliminary candidates. Final selections need utility fault data, vendor submittals, '
@@ -1050,7 +1050,7 @@ def sheet_e001():
         ('Generator recovery peak', f'{b.peak:,.1f} kW, {b.gen_amp:,.0f} A at 480 V'),
         ('Worst 480 V fault duty vs candidate rating', f'{FAULT["A_TX_480"]:.1f} kA vs 65 kA'),
         ('Fuel autonomy at recovery peak', f'{0.9 * b.bulk_litres / (2 * b.rate_one):.1f} h (15,000 L)'),
-    ], 'DESIGN SUMMARY (values computed from Rev D sources at build time)', w1=4.6, w2=3.6, rh=0.27)
+    ], 'DESIGN SUMMARY (values computed from project sources at build time)', w1=4.6, w2=3.6, rh=0.27)
     # ---- CAD layer standard
     lx, ly = xn, 11.6
     S.text('CAD LAYERS', lx, ly + 0.12, H2, TA.BOTTOM_LEFT, 'E-ANNO-NOTE', True)
