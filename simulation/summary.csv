@@ -1,0 +1,9 @@
+case,pickup_s,compressor1_start_s,compressor2_start_s,both_at_duty_s,tank_refilled_s,min_tank_percent,peak_gen_kW,first_thermal_shortfall_s,first_unserved_IT_s,unmet_thermal_kWh
+normal_N_plus_one,30,120,195,254,683,70.411122,2012.861609,,,0.0
+late_chillers,30,690,765,824,,0.0,2012.861609,614,,48.44803
+GA_fault_spare_to_GB,80,170,245,304,826,62.275487,2012.861609,,,0.0
+GB_fault_spare_to_GA,80,170,245,304,826,62.275487,2012.861609,,,0.0
+GA_fault_spare_unavailable,,,,,,0.0,0.0,614,1200,418.390201
+GA_fault_plus_UPS_A_lost,,,,,,2.372377,0.0,600,600,423.536223
+running_generator_trip,30,120,195,254,1349,38.381554,2012.861609,,,0.0
+trip_during_tank_recharge,30,120,195,254,1408,44.968145,2012.861609,,,0.0

@@ -1,0 +1,103 @@
+"""Generate the design report after running simulation/simulate.py."""
+from pathlib import Path
+import csv,sys
+import matplotlib.pyplot as plt
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import letter
+from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,PageBreak,Image
+root=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(root/'design'));import basis as b
+def read(stem):
+    with (root/'simulation'/(stem+'.csv')).open() as f:return list(csv.DictReader(f))
+summary=read('summary')
+def study(stem):
+    with (root/'study'/'results'/(stem+'.csv')).open() as f:return list(csv.DictReader(f))
+lf=study('load_flow_summary');fc=study('fault_currents');hc=study('hand_checks');af=study('ansi_factor')[0]
+fig,axs=plt.subplots(2,1,figsize=(8.2,4.15),sharex=True)
+for case,lab,col in [('normal_N_plus_one','Nominal restart','#027c75'),('late_chillers','Delayed chillers','#c56025')]:
+    rows=read(case);t=[int(r['second']) for r in rows]
+    for ax,key in zip(axs,['gen_kW','tank_percent']):
+        ax.plot(t,[float(r[key]) for r in rows],color=col,label=lab,lw=1.8)
+axs[0].set_ylabel('Generator kW');axs[1].set_ylabel('Tank reserve (%)');axs[1].set_xlabel('Seconds after utility loss')
+axs[0].legend(loc='lower right',frameon=False);axs[1].axvline(614,color='#777777',lw=.75,ls=':')
+for a in axs:a.grid(alpha=.17);a.spines[['top','right']].set_visible(False);a.set_xlim(0,1200)
+fig.tight_layout();fig.savefig(root/'report/outage.png',dpi=175);plt.close(fig)
+style=getSampleStyleSheet()
+for n,size,lead,col in [('k',9,13,'#11756f'),('h',25,29,'#173951'),('sub',14,18,'#173951'),('p',10.2,15,'#223842')]:
+    style.add(ParagraphStyle(n,fontName='Helvetica-Bold' if n!='p' else 'Helvetica',fontSize=size,leading=lead,textColor=colors.HexColor(col),spaceAfter=8))
+style.add(ParagraphStyle('note',fontName='Helvetica-Bold',fontSize=9.2,leading=13,textColor=colors.HexColor('#7a2e12'),backColor=colors.HexColor('#fbefe6'),borderPadding=6,spaceAfter=12))
+items=[]
+def p(s,n='p'):items.append(Paragraph(s,style[n]))
+def start(i,title):
+    if i>1:items.append(PageBreak())
+    p('ELECTRICAL DESIGN STUDY   /   REV D     •     AMHERST, MASSACHUSETTS','k');p(title,'h')
+def tab(data,widths):
+    table=Table(data,colWidths=widths,hAlign='LEFT')
+    table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#193f53')),('TEXTCOLOR',(0,0),(-1,0),colors.white),('FONTNAME',(0,0),(-1,0),'Helvetica-Bold'),('FONTSIZE',(0,0),(-1,-1),9.5),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#eef4f5')]),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
+    items.extend([table,Spacer(1,10)])
+start(1,'Why the cooling budget doubled')
+p('Hypothetical design for learning. This is a student portfolio study of an imaginary site. It has not been reviewed, approved or stamped by a licensed Professional Engineer and must not be used for construction, procurement or permitting.','note')
+p('A one-megawatt hall has forty 25 kW racks. The original brief allowed 300 kW for cooling. Sizing the actual loads exposed a shortfall before a pump or room fan was counted: two reference Carrier packages alone draw 478.6 kW at their catalog rating.')
+tab([['Full-duty electrical load','Calculation','kW'],['Outdoor chillers','2 × 239.3','478.6'],['Indoor room fans','11 × 10.0','110.0'],['Primary pumps','2 × 29.6 L/s at 100 kPa','8.7'],['Secondary pump','59.2 L/s at 200 kPa','17.4'],['Cooling controls','Allowance','3.0'],['Total','Mechanical UPS losses counted separately',f'{b.cooling:.1f}']],[154,236,65])
+p('This changes which equipment needs batteries. Keeping the compressors on batteries would add nearly half a megawatt. A chilled-water tank lets two smaller, independent mechanical UPS systems carry the fans, circulation and controls while the generators start.')
+p('The water and electrical checks','sub')
+p(f'Two 687.3 kW chillers deliver 1,374.6 kW of cooling against {b.heat:,.1f} kW thermal duty; a third is spare. Each primary branch carries 29.6 L/s, matching the hall header at 59.2 L/s. The design duty requires about {b.heat/(59.2*4.18):.2f} K water rise. With eleven room units active, the revised flow is 5.38 L/s per coil. The catalog point was 4.9 L/s. Obtain new coil selections and actual piping head before specifying pumps.')
+p('The change raises the previous 300 kW allowance by about 318 kW. Around 7.6% chiller derating consumes the thermal margin. Ambient temperature, glycol and actual coil inlet conditions therefore matter to both the mechanical and electrical selection. The 618 kW figure represents full-duty demand; annual energy requires a load and weather profile.')
+start(2,'How the surviving path carries the hall')
+p('Each 480 V path can feed every chiller and pump through local source selection. Chillers and their primary pumps transfer between raw A and B. Room units, secondary pumps and cooling controls transfer between battery-backed MU-A and MU-B. Each inverter carries the full protected duty of 130.4 kW, about 137.3 kVA at 0.95 power factor. A ten-minute planning target requires 21.7 kWh of usable AC output per unit. Verify battery discharge curves and transfer ride-through.')
+p('A bus fault changes which generators can reach the load','sub')
+p('G1 lands on GA, G2 on GB and the interlocked spare G3 can connect to either. The normally closed tie opens on an internal section fault. Protection also disconnects every source on the faulted section, locks that section out and blocks reclosure. The healthy section can then use its fixed generator and the spare. If the spare is unavailable during this fault, one generator cannot carry the whole hall.')
+tab([['Component','Preliminary selection / check'],['Utility transformer, each path','2,500 kVA, 13.8 kV to 480Y/277 V'],['Rack distribution, each path','4 × 300 kVA, 480 V to 415Y/240 V'],['Independent generator outgoing feeders','Each 2,690.1 A recovery duty; 4,000 A busway, 3,600 A trip'],['Each rack, each cord','36.6 A at full 25 kW; 50 A 3-pole breaker'],['Two running generator sets','2,500 kW available against 2,012.9 kW recovery peak']],[197,304])
+p('Fuel endurance','sub')
+p(f'At peak, each running Cat D1250 GC supplies {b.peak/2:.1f} kW ({b.peak/25:.1f}% of rating). Interpolating the manufacturer\'s 75% and 100% fuel points gives {b.rate_one:.1f} L/h per set. Two sets consume {2*b.rate_one:.1f} L/h. A 24-hour target needs {24*2*b.rate_one:,.0f} L usable or {24*2*b.rate_one/.9:,.0f} L gross at 90% usable. A proposed 15,000 L tank provides {13500/(2*b.rate_one):.1f} hours. This figure is deliberately conservative: it holds the short tank-recovery peak, with the spare chiller and battery charging running, for the whole day. Recovery lasts minutes in the simulation. At the sustained two-chiller load of {b.essential:,.1f} kW the same tank lasts about {13500/(2*(176.2+(b.essential/2500-.5)/.25*(261.6-176.2))):.1f} hours. Check standby duty restrictions against the actual outage load profile.')
+p('The recovery duty requires 3,363 A at the project sizing factor of 125%. Both generator feeders have been resized. Recheck measured power factor, voltage, losses and installation before fixing that trip. The screened rack drop is about 0.74% for a 30 m run.')
+start(3,'What happens each second')
+p('The one-second simulation starts with charged batteries and a full 42 m³ tank. It models battery energy, generator qualification, a ten-second UPS input ramp, primary-pump prestart, two staggered 60-second compressor ramps and tank discharge/recovery. The tank stores about 217 kWh of usable cooling. Start times, reserve utilization and linear ramps are study assumptions.')
+items.append(Image(str(root/'report/outage.png'),width=490,height=248))
+tab([['Case','Generator pickup','Minimum tank','Outcome'],['Nominal outage','30 s','70.4%','Full IT and cooling'],['Delayed chillers','30 s','0%','Heat shortfall at 614 s'],['Either bus locked out; spare available','80 s','62.3%','Full IT and cooling'],['GA locked out; spare failed','Inhibited','0%','Both UPS paths exhaust at 1,200 s']],[186,87,78,155])
+p('In the nominal case the first compressor begins ramping at 120 s and the second at 195 s. Both reach duty during second 254. In the delayed case the first compressor starts at 690 s. The tank empties before then even though the generators have been supplying the racks since second 30. The accumulated 48.4 kWh thermal shortfall needs a room-temperature model to translate it into an inlet-temperature excursion.')
+p('With only one available generator, the conservative interlock holds off full pickup. A staged IT shutdown or partial-load dispatch strategy could extend service. The trace reports the battery limit under the selected policy.')
+start(4,'A running generator trips')
+p('G1 trips at 285 s while G1 and G2 share 1,769.2 kW. Without shedding, G2 would see 141.5% of its 1,250 kW rating. The breaker trip sheds both chillers, their primary pumps and charger input, and issues a start command to G3. The tank supplies cooling. G2 carries 1,206.9 kW, 96.6% of rating. G3 qualifies at 330 s. The compressors begin restarting at 420 and 495 s.')
+p('A second test trips G1 at 420 s during three-chiller recovery. The unshed demand is then 2,012.9 kW, or 161% of one set. Shedding all three chillers, their primary pumps and the chargers returns demand to 1,206.9 kW. In both cases the model retains rack power and circulation. The tank bottoms at 38.4% and 45.0%, respectively. The model resolves one second; verify protective clearing, governor response and the 43 kW steady margin with the generator and UPS suppliers.')
+p('How the cold reserve is restored','sub')
+p('With two duty chillers, 59.2 L/s serves a 59.2 L/s hall loop, giving zero charge flow. After stable pickup, the spare chiller CH03 and its pump PP03 start. Three pumps supply 88.8 L/s. The four-port tank charge branch receives up to 29.6 L/s; the warm return closes the loop. At 5.56 K, flow permits 688 kW thermal, capped at 683 kW by spare chiller capacity after its pump heat. The nominal run first refills the tank in interval 683 s. Allowing recovery and battery charging together determines the new feeder and fuel sizing.')
+p('Where the battery energy goes','sub')
+tab([['No full generator pickup','IT UPS A / B load','First unmet IT'],['Both UPS outputs healthy','508 / 508 kW','1,200 s'],['A downstream output also isolated','0 / 1,015 kW','600 s']],[205,155,100])
+p('Each IT bank provides 169.2 kWh usable AC at the modeled end of life. Each mechanical bank provides 21.7 kWh; its share changes from 65.2 to 130.4 kW on loss of the other output. With both paths healthy and the spare unavailable, chilled water runs out at 614 s, before the electrical energy is exhausted. These are electrical autonomy bounds, conditional on full constant load. The room-temperature response after a thermal shortfall is outside this model.')
+start(5,'Load flow and fault duty')
+p('A pandapower model of Revision D (study/network_study.py) solves five operating cases and a three-phase fault at every bus: 2 x 13.8 kV, the 480 V source, UPS, cooling and support buses, 8 PDU secondaries and all 80 rack branches. UPS units are split for load flow and placed in bypass for faults, the bounding mode. Impedances, lengths, generator reactance (X\'\'d = 0.15) and breaker ratings are assumptions.')
+name={'utility_normal':'Utility, both paths','utility_A_out_recovery':'Utility B only, recovery peak','generator_normal_recovery':'Two sets, recovery peak','generator_GA_locked_out_recovery':'GA locked out, two sets on GB','generator_one_set_after_trip_shed':'One set after trip, shed'}
+tab([['Operating case','Source kW','Lowest bus V','Max loading','Generator']]+[[name[r['scenario']],f"{float(r['source_kw']):,.0f}",f"{float(r['min_bus_vm_pu']):.3f} pu",f"{float(r['max_branch_loading_percent']):.0f}%",(f"{r['generator_loading_percent']}% of {r['generator_sets']} set(s)" if r['generator_sets'] else '')] for r in lf],[170,62,78,70,121])
+def worst(case,kv):
+    rows=[r for r in fc if r['case']==case and (float(r['kv'])>1 if kv=='MV' else (float(r['kv'])<.45 if kv=='415' else .45<=float(r['kv'])<=1))]
+    return max(rows,key=lambda r:float(r['screen_ka']))
+fr=[['Fault case','13.8 kV','480 V worst','415 V worst','Lowest margin']]
+for case,lab in [('utility_100MVA','Utility 100 MVA'),('utility_250MVA','Utility 250 MVA'),('utility_500MVA','Utility 500 MVA'),('generators_2_sets','Two generators')]:
+    w=[worst(case,k) for k in ('MV','480','415')] if case!='generators_2_sets' else [None,worst(case,'480'),worst(case,'415')]
+    m=min(float(x['margin_percent']) for x in w if x)
+    fr.append([lab]+[(f"{float(x['screen_ka']):.1f} kA" if x else '-') for x in w]+[f'{m:.0f}%'])
+tab(fr,[130,80,95,95,101])
+p(f"Every bus voltage stays within ±5% and every feeder, transformer and generator stays within its rating. The worst 480 V duty is {float(worst('utility_500MVA','480')['screen_ka']):.1f} kA at the transformer secondary with a 500 MVA utility, including a 4 x FLA motor allowance, against candidate 65 kA gear. Rack panels see under 9 kA. One set after a trip carries {float(lf[-1]['source_kw']):,.1f} kW including feeder losses, {float(lf[-1]['generator_loading_percent']):.1f}% of nameplate, so the true margin is smaller than the 43 kW in the simulation.")
+p('IEC 60909 versus the US (ANSI/IEEE) method','sub')
+h={r['bus']:r for r in hc}
+p(f"Hand calculations reproduce pandapower exactly at four buses. At the 13.8 kV bus both methods give {float(h['A_UTILITY_13k8']['ansi_style_ka']):.2f} kA because the utility is specified by its fault MVA. At the transformer secondary the US first-cycle method (E = 1.0 pu, I = E/Z) gives {float(h['A_TX_480']['ansi_style_ka']):.1f} kA while IEC gives {float(h['A_TX_480']['iec_hand_ka']):.1f} kA, {float(h['A_TX_480']['iec_vs_ansi_percent']):.1f}% higher. The voltage factor c = 1.10 raises IEC current and the transformer correction K_T only partly offsets it. At the generator bus IEC is {float(h['GA_480']['iec_vs_ansi_percent']):.1f}% higher after the K_G correction. US practice instead adjusts for X/R: a low-voltage power breaker tested at X/R 6.6 needs no derating at the transformer secondary (X/R {af['tx_secondary_x_over_r']}), but at the generator bus (X/R {af['generator_bus_x_over_r'].split('.')[0]}) its factor of {af['generator_bus_lvpcb_factor']} raises the duty to {af['generator_bus_ansi_adjusted_ka']} kA. Both stay well below 65 kA.")
+start(6,'Evidence and verification boundaries')
+p('The editable one-line, Electrical_Schedules.xlsx and eight one-second traces carry the same load basis. The workbook reports two utility transformers, eight PDU transformers, feeder and protective-device candidates, and two separately identified branch circuits for each of forty racks. Its thermal checks and fuel formulas recalculate when their inputs change.')
+p('Manufacturer inputs','sub')
+p('Carrier 30RB AHRI tables and 30RB-27PD, p.48, supply the thermal, electrical and branch-circuit reference ratings. Vertiv Liebert CW Tables 2.1 and 2.7 supply coil and fan data. Eaton 9395XC manual Table 6 gives UPS wiring limits. Caterpillar D1250 GC package performance EM7601 supplies standby kVA and diesel consumption. The source registers in design/ contain the documents and links.')
+p('Single points of failure that remain','sub')
+style.add(ParagraphStyle('cell',fontName='Helvetica',fontSize=9,leading=11.5,textColor=colors.HexColor('#223842')))
+spof=[['Shared element','Effect if it fails','Mitigation to evaluate'],
+     ['Cooling controls panel (one panel, one 30 A ATS)','Loss of plant sequencing, valves and setpoints for both paths','Dual-fed redundant controllers; local fail-safe valve and fan defaults'],
+     ['Chilled-water tank and A/B headers','A leak, valve or tank failure affects cooling for both power paths','Isolation valves, looped headers and a tank bypass for concurrent maintenance'],
+     ['Generator controls, sync and fuel storage','Can block generator service to both sections','Independent control DC, separate day tanks and transfer pumps']]
+tab([spof[0]]+[[Paragraph(c,style['cell']) for c in row] for row in spof[1:]],[150,170,181])
+p('The electrical paths are now independent; these shared mechanical and control elements are not, so the design does not claim full 2N independence.')
+p('What still controls a real installation','sub')
+p('Obtain actual utility fault current and X/R, transformer impedance and tolerances, generator decrement curves, UPS inverter/bypass fault behavior, and equipment withstand ratings. Complete short-circuit duty, time-current coordination, bus differential zones, ground-fault protection and breaker-failure logic for every operating mode. The one-line is an editable concept drawing. The section-fault cases assume successful isolation and transfer.')
+p('Check selected coil and pump curves, chiller restart and minimum-flow guarantees, tank stratification, ATS transfer gaps, drive ride-through and controls power. Simulated steady kW and one-second energy balances cannot demonstrate subsecond voltage or frequency recovery. Obtain chiller starting kVA, generator step-load acceptance and UPS rectifier walk-in response.')
+p('Massachusetts uses the 2026 electrical code with state amendments. Verify installation details, conductor derating, emergency-load classification, motor circuits, protection, neutral and grounding arrangements and fuel permits against the project site before procurement. The portfolio study gives preliminary sizing and scenario results.')
+def footer(c,d):
+    c.setFillColor(colors.HexColor('#53727c'));c.setFont('Helvetica',8);c.drawString(45,26,'1 MW DATA HALL   /   HYPOTHETICAL STUDENT DESIGN   /   NOT PE REVIEWED OR STAMPED');c.drawRightString(565,26,str(d.page))
+SimpleDocTemplate(str(root/'report/Design_Report.pdf'),pagesize=letter,rightMargin=45,leftMargin=45,topMargin=42,bottomMargin=44).build(items,onFirstPage=footer,onLaterPages=footer)

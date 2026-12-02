@@ -1,0 +1,6 @@
+scenario,served_it_kw,source_kw,source_kva,generator_sets,generator_loading_percent,generator_check,min_bus_vm_pu,max_branch_loading_percent
+utility_normal,1000.0,1739.9,1806.3,,,,0.9819,72.2
+utility_A_out_recovery,1000.0,2082.0,2192.3,,,,0.9664,91.1
+generator_normal_recovery,1000.0,2025.8,2101.0,2,81.0,PASS,0.9836,71.7
+generator_GA_locked_out_recovery,1000.0,2039.5,2116.2,2,81.6,PASS,0.9664,91.1
+generator_one_set_after_trip_shed,1000.0,1211.5,1225.3,1,96.9,PASS,0.9836,44.9
