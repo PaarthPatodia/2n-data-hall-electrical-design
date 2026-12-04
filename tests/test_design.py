@@ -53,3 +53,21 @@ def test_fault_current_rises_with_source_strength(study):
     f = {(r['case'], r['bus']): float(r['iec_ikss_ka']) for r in rows('study/results/fault_currents.csv')}
     for bus in ['A_TX_480', 'A_MAIN_ATS_480', 'A_R01_415']:
         assert f[('utility_100MVA', bus)] < f[('utility_250MVA', bus)] < f[('utility_500MVA', bus)]
+
+
+def test_topology_comparison():
+    subprocess.run([sys.executable, str(root / 'comparison/compare_topologies.py')], check=True, capture_output=True)
+    s = {r['topology']: r for r in rows('comparison/results/summary.csv')}
+    o = {(r['topology'], r['case']): r for r in rows('comparison/results/outage_cases.csv')}
+    # The comparison's battery model reproduces the main simulation for the current 2N design.
+    assert o[('2N', 'GA_fault_spare_unavailable')]['first_unserved_IT_s'] == '1200'
+    assert o[('2N', 'GA_fault_plus_UPS_A_lost')]['first_unserved_IT_s'] == '600'
+    for top in s:
+        for case in ['normal_N_plus_one', 'GA_fault_spare_to_GB', 'running_generator_trip']:
+            assert o[(top, case)]['first_unserved_IT_s'] == '', (top, case)
+    # A single shared output board is the parallel N+1 weak point; dual-path options stay far ahead.
+    assert o[('PARALLEL', 'GA_fault_plus_UPS_A_lost')]['first_unserved_IT_s'] == '0'
+    assert float(s['PARALLEL']['nines']) < float(s['2N']['nines']) - 3
+    assert abs(float(s['DR']['nines']) - float(s['2N']['nines'])) < 0.1
+    # No option exceeds a UPS rating after any single UPS failure.
+    assert all(float(r['worst_single_failure_loading_percent']) <= 100 for r in s.values())

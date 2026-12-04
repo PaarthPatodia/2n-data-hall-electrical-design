@@ -18,3 +18,11 @@
 * ASCO 7000 open-transition main ATS sizes. Final WCR depends on protective device and clearing time. https://www.se.com/us/en/work/support/product-support/technical-documents/7000-series/asco-7000-series-service-entrance/
 * Massachusetts electrical code, 527 CMR 12.00 based on NEC 2026. https://www.mass.gov/info-details/massachusetts-electrical-code
 * Southwire copper building wire for planning ampacity references. https://www.southwire.com/wire-cable/building-wire/simpull-sup-sup-thhn-thwn-2-copper/p/SPEC10000
+
+## Redundancy comparison references (comparison/compare_topologies.py)
+* IEEE Std 493-2007, *Recommended Practice for the Design of Reliable Industrial and Commercial Power Systems* (Gold Book). Table 10-4 (PREP inherent availability and reliability data) for failure rates and repair times; subclause 8.6.1 for utility MTBF 4,478 h / MTTR 1.32 h; Table 8-1 for the 2N, 2(N+1) and DR benchmark. The item codes used are listed in comparison/results/reliability_data.csv.
+* US DOE energy conservation standards for distribution transformers, 10 CFR 431.196 (2016 levels). https://www.law.cornell.edu/cfr/text/10/431.196
+* EIA Electric Power Monthly, Table 5.6.A, Massachusetts commercial average price, November 2025 (23.93 ¢/kWh). https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a
+* Giga Energy pad-mount transformer catalog list prices (2,500 kVA from $88,000; 2,000 kVA from $79,000). https://www.gigaenergy.com/shop/2500-kva-3-phase-padmount-transformer
+* Cushman & Wakefield, 2026 Data Center Development Cost Guide: average greenfield cost $17.6M per MW (context for the size of the capex differences). https://www.cushmanwakefield.com/en/united-states/insights/data-center-development-cost-guide
+* Eaton 9395XC frame ratings 750–1,500 kVA, from the installation manual already listed above. UPS, battery, PDU, STS, ATS and switchboard unit costs are planning assumptions pending budgetary quotes.
