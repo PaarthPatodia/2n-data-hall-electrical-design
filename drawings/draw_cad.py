@@ -577,9 +577,9 @@ def sheet_e101():
             ('DH_BKR_DO', f'UPS-{side} RECTIFIER', 'IT rectifier A/B', 'E-102'),
             ('DH_BKR_DO', f'UPS-{side} BYPASS', 'IT bypass A/B', 'E-102'),
             ('DH_BKR', f'MU-{side} INPUT', 'MU-A/B input', 'E-102'),
-            ('DH_FUSE', f'CH01 ATS-{side}', 'Chiller ATS / CH01..03', 'E-102'),
-            ('DH_FUSE', f'CH02 ATS-{side}', 'Chiller ATS / CH01..03', 'E-102'),
-            ('DH_FUSE', f'CH03 ATS-{side}', 'Chiller ATS / CH01..03', 'E-102'),
+            ('DH_BKR', f'CH01 ATS-{side}', 'Chiller ATS / CH01..03', 'E-102'),
+            ('DH_BKR', f'CH02 ATS-{side}', 'Chiller ATS / CH01..03', 'E-102'),
+            ('DH_BKR', f'CH03 ATS-{side}', 'Chiller ATS / CH01..03', 'E-102'),
             ('DH_BKR', f'PP01 ATS-{side}', 'Primary pump PP01..03', 'E-102'),
             ('DH_BKR', f'PP02 ATS-{side}', 'Primary pump PP01..03', 'E-102'),
             ('DH_BKR', f'PP03 ATS-{side}', 'Primary pump PP01..03', 'E-102'),
@@ -803,13 +803,13 @@ def sheet_e102():
     S.text('CHILLED-WATER PLANT: RAW 480 V A/B (NOT BATTERY BACKED)', 0.9, 9.7, H3, TA.MIDDLE_LEFT, 'E-ANNO-NOTE', True)
     raw = [
         ('CH01', 'chiller', ['CARRIER 30RB210 (BENCHMARK)', f'{b.chiller} kW, MCA 422.9 A',
-                             '600 A ATS, 450 A FUSE EACH SIDE', cond('Chiller ATS / CH01..03')]),
+                             '600 A ATS, 450 AT BKR EACH SIDE', cond('Chiller ATS / CH01..03')]),
         ('PP01', 'pump', ['PRIMARY PUMP', f'{b.primary:.1f} kW (7.5 hp VFD PROV.)', '30 A ATS', cond('Primary pump PP01..03')]),
         ('CH02', 'chiller', ['CARRIER 30RB210 (BENCHMARK)', f'{b.chiller} kW, MCA 422.9 A',
-                             '600 A ATS, 450 A FUSE EACH SIDE', cond('Chiller ATS / CH01..03')]),
+                             '600 A ATS, 450 AT BKR EACH SIDE', cond('Chiller ATS / CH01..03')]),
         ('PP02', 'pump', ['PRIMARY PUMP', f'{b.primary:.1f} kW (7.5 hp VFD PROV.)', '30 A ATS', cond('Primary pump PP01..03')]),
         ('CH03', 'chiller', ['SPARE / TANK RECHARGE', f'{b.chiller} kW, MCA 422.9 A',
-                             '600 A ATS, 450 A FUSE EACH SIDE', cond('Chiller ATS / CH01..03')]),
+                             '600 A ATS, 450 AT BKR EACH SIDE', cond('Chiller ATS / CH01..03')]),
         ('PP03', 'pump', ['PRIMARY PUMP', f'{b.primary:.1f} kW (7.5 hp VFD PROV.)', '30 A ATS', cond('Primary pump PP01..03')]),
         ('SUPPORT', 'panel', ['ROOM SERVICES PANEL', '23 kW ALLOWANCE', 'DUAL-SUPPLY ATS, 50 A', cond('Support / room services')]),
     ]
@@ -948,7 +948,6 @@ def sheet_e001():
         y -= dy
     row('Draw-out power circuit breaker (switchgear)', lambda x, yy: S.insert('DH_BKR_DO', x, yy))
     row('Molded-case circuit breaker', lambda x, yy: S.insert('DH_BKR', x, yy))
-    row('Fused switch', lambda x, yy: S.insert('DH_FUSE', x, yy))
     row('Transformer, two winding, delta primary / wye secondary', lambda x, yy: S.insert('DH_XFMR', x, yy), 0.95)
     row('Diesel standby generator', lambda x, yy: S.insert('DH_GEN', x, yy), 0.9)
     row('Motor load (fans, pumps)', lambda x, yy: S.insert('DH_MOTOR', x, yy))

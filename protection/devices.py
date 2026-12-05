@@ -208,5 +208,9 @@ def generator_current(t, sets=1):
     return sets * ((i2 - i1) * math.exp(-t / g['tdss']) + (i1 - isus) * math.exp(-t / g['tds']) + isus)
 
 
+# Carrier 30RB210 single-point XL start, 460 V (30RB-27PD p.48): minimum circuit amps, maximum overcurrent
+# protection and instantaneous current flow at start.
+CHILLER = dict(mca_a=422.9, mocp_a=450, icf_a=630.9)
+
 # Eaton 9395XC 1,250 kVA UPS: rated output current and inverter overload capability.
 UPS = dict(rated_a=1504.0, inverter_limit_pu=1.5, inverter_limit_s=0.300)
