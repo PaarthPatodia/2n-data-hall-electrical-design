@@ -12,6 +12,8 @@ def read(stem):
 summary=read('summary')
 def study(stem):
     with (root/'study'/'results'/(stem+'.csv')).open() as f:return list(csv.DictReader(f))
+cmp={r['topology']:r for r in csv.DictReader((root/'comparison'/'results'/'summary.csv').open())}
+cmp_out={(r['topology'],r['case']):r for r in csv.DictReader((root/'comparison'/'results'/'outage_cases.csv').open())}
 lf=study('load_flow_summary');fc=study('fault_currents');hc=study('hand_checks');af=study('ansi_factor')[0]
 fig,axs=plt.subplots(2,1,figsize=(8.2,4.15),sharex=True)
 for case,lab,col in [('normal_N_plus_one','Nominal restart','#027c75'),('late_chillers','Delayed chillers','#c56025')]:
@@ -85,7 +87,7 @@ p(f"Hand calculations reproduce pandapower exactly at four buses. At the 13.8 kV
 start(6,'Evidence and verification boundaries')
 p('The editable one-line, Electrical_Schedules.xlsx and eight one-second traces carry the same load basis. The workbook reports two utility transformers, eight PDU transformers, feeder and protective-device candidates, and two separately identified branch circuits for each of forty racks. Its thermal checks and fuel formulas recalculate when their inputs change.')
 p('Manufacturer inputs','sub')
-p('Carrier 30RB AHRI tables [1] and 30RB-27PD, p.48 [2], supply the thermal, electrical and branch-circuit reference ratings. Vertiv Liebert CW Tables 2.1 and 2.7 [3] supply coil and fan data. The Eaton 9395XC manual, Table 6 [4], gives UPS ratings and wiring limits. EnerSys DataSafe HX discharge data [5] set the battery basis. Caterpillar D1250 GC product data and package performance EM7601 [6, 7] supply standby kVA and diesel consumption. Busway, ATS, pump and conductor references [8-11], the site design temperature [12] and the electrical code [13] complete the inputs. The fault study follows IEC 60909-0 [14] with a US first-cycle hand check [15], using pandapower [16]. Full references are on page 7 and in design/sources.md.')
+p('Carrier 30RB AHRI tables [1] and 30RB-27PD, p.48 [2], supply the thermal, electrical and branch-circuit reference ratings. Vertiv Liebert CW Tables 2.1 and 2.7 [3] supply coil and fan data. The Eaton 9395XC manual, Table 6 [4], gives UPS ratings and wiring limits. EnerSys DataSafe HX discharge data [5] set the battery basis. Caterpillar D1250 GC product data and package performance EM7601 [6, 7] supply standby kVA and diesel consumption. Busway, ATS, pump and conductor references [8-11], the site design temperature [12] and the electrical code [13] complete the inputs. The fault study follows IEC 60909-0 [14] with a US first-cycle hand check [15], using pandapower [17]. The redundancy comparison on page 7 uses IEEE 493 failure data [16]. Full references are on page 8 and in design/sources.md.')
 p('Single points of failure that remain','sub')
 style.add(ParagraphStyle('cell',fontName='Helvetica',fontSize=9,leading=11.5,textColor=colors.HexColor('#223842')))
 spof=[['Shared element','Effect if it fails','Mitigation to evaluate'],
@@ -97,7 +99,7 @@ p('The electrical paths are now independent; these shared mechanical and control
 p('What still controls a real installation','sub')
 p('Obtain actual utility fault current and X/R, transformer impedance and tolerances, generator decrement curves, UPS inverter/bypass fault behavior, and equipment withstand ratings. Complete short-circuit duty, time-current coordination, bus differential zones, ground-fault protection and breaker-failure logic for every operating mode. The one-line is an editable concept drawing. The section-fault cases assume successful isolation and transfer.')
 p('Check selected coil and pump curves, chiller restart and minimum-flow guarantees, tank stratification, ATS transfer gaps, drive ride-through and controls power. Simulated steady kW and one-second energy balances cannot demonstrate subsecond voltage or frequency recovery. Obtain chiller starting kVA, generator step-load acceptance and UPS rectifier walk-in response.')
-p('Massachusetts uses the 2026 electrical code with state amendments. Verify installation details, conductor derating, emergency-load classification, motor circuits, protection, neutral and grounding arrangements and fuel permits against the project site before procurement. This study gives preliminary sizing and scenario results.')
+p('Massachusetts enforces 527 CMR 12.00 (NEC 2026 with state amendments, effective April 24, 2026) [13]. Verify installation details, conductor derating, emergency-load classification, motor circuits, protection, grounding and fuel permits against the site before procurement.')
 
 refs=[
  ('Carrier, 30RB air-cooled liquid chillers, AHRI rating tables.','https://www.carrier.com/marine-offshore/en/worldwide/products/chillers/air-cooled-chillers/30rb/'),
@@ -106,7 +108,7 @@ refs=[
  ('Eaton, 9395XC 1200-1500 kVA UPS Installation and Operation Manual 164001079.','https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/power-xpert-9395/9395xc/manuals/eaton-9395xc-1200-1500-io-p-164001079.pdf'),
  ('EnerSys, DataSafe HX range summary (12HX505-FR discharge table).','https://www.enersys.com/496ec6/globalassets/documents/product-documentation/datasafe/hx/amer/EN-RS-AMER-DS-HX.pdf'),
  ('Caterpillar, D1250 GC diesel generator set, US product data.','https://h-cpc.cat.com/cmms/v2?cid=402&f=product&gid=18260932&it=product&lid=en&nc=1&pid=114082&sc=US'),
- ('Caterpillar, D1250 GC package performance data EM7601 (standby, 60 Hz).',None),
+ ('Caterpillar, D1250 GC (60 Hz) spec sheet LEHE20274, package performance number EM7601 (standby fuel at 25/50/75/100% load).','https://emc.cat.com/n/api/pubdirect?media_string_id=LEHE20274-'),
  ('Eaton, Pow-R-Way III Busway Design Guide DG017002EN.','https://www.eaton.com/content/dam/eaton/products/design-guides---consultant-audience/eaton-busway-pow-r-way-design-guide-dg017002en.pdf'),
  ('ASCO, 7000 Series service-entrance ATS technical documents.','https://www.se.com/us/en/work/support/product-support/technical-documents/7000-series/asco-7000-series-service-entrance/'),
  ('Armstrong Fluid Technology, 4300 vertical in-line pumps.','https://armstrongfluidtechnology.com/products/4300-vertical-in-line-pumps'),
@@ -115,9 +117,26 @@ refs=[
  ('Commonwealth of Massachusetts, Massachusetts Electrical Code, 527 CMR 12.00 (NFPA 70 with amendments).','https://www.mass.gov/info-details/massachusetts-electrical-code'),
  ('IEC 60909-0:2016, Short-circuit currents in three-phase a.c. systems, Part 0: Calculation of currents.',None),
  ('IEEE Std 551-2006 (Violet Book), Recommended Practice for Calculating AC Short-Circuit Currents in Industrial and Commercial Power Systems.',None),
+ ('IEEE Std 493-2007 (Gold Book), Recommended Practice for the Design of Reliable Industrial and Commercial Power Systems, Table 10-4 and subclause 8.6.',None),
  ('L. Thurner et al., "pandapower: An Open-Source Python Tool for Convenient Modeling, Analysis, and Optimization of Electric Power Systems," IEEE Trans. Power Systems, vol. 33, no. 6, pp. 6510-6521, 2018.','https://doi.org/10.1109/TPWRS.2018.2829021'),
 ]
-start(7,'References')
+start(7,'Why 2N? Comparison with N+1 alternatives')
+p('comparison/compare_topologies.py keeps everything upstream of the UPS input feeders identical and changes only the UPS-to-rack distribution. It compares the 2N design with distributed redundant (three to make two, 750 kVA and right-sized 600 kVA frames), a 2+1 catcher with a static transfer switch on every PDU, and parallel N+1 with three modules on one output switchboard. Every UPS battery is sized for ten minutes at its worst load after any single UPS failure.')
+order=[('2N','2N (current)'),('DR600','DR 3 x 600'),('DR','DR 3 x 750'),('CATCHER','Catcher 2+1'),('PARALLEL','Parallel N+1')]
+def cell(k,key,fmt):return format(float(cmp[k][key]),fmt)
+rows=[['']+[n for _,n in order],
+ ['UPS kVA installed']+[f"{cell(k,'ups_modules','.0f')} x {cell(k,'ups_kva_each',',.0f')}" for k,_ in order],
+ ['Battery, usable kWh']+[cell(k,'battery_kwh','.0f') for k,_ in order],
+ ['Critical-power capex']+[f"${float(cmp[k]['installed_cost_usd'])/1e6:.2f}M" for k,_ in order],
+ ['vs 2N']+[cell(k,'cost_vs_2N_percent','+.1f')+'%' for k,_ in order],
+ ['Losses at 50% IT, kW']+[cell(k,'loss_kw_half','.1f') for k,_ in order],
+ ['Availability, nines']+[cell(k,'nines','.2f') for k,_ in order],
+ ['Spare-unavailable fault']+[f"{cmp_out[(k,'GA_fault_spare_unavailable')]['first_unserved_IT_s']} s" for k,_ in order]]
+tab(rows,[118,77,77,77,77,77])
+p('Availability comes from exact state enumeration with IEEE 493-2007 Table 10-4 failure rates and repair times [16]. With dual-corded racks, 2N and distributed redundant tie, as they do in Gold Book Table 8-1. The catcher loses about 0.4 nines to its series STSs. Parallel N+1 loses almost four, because its single input ATS and output board sit behind both cords. These nines count independent failures only, so they rank designs rather than predict site outages. UPS, battery, PDU and switchgear unit costs are planning assumptions pending budgetary quotes.')
+p('Recommendation','sub')
+p(f"Keep 2N at 1 MW. Distributed redundant with 600 kVA frames matches its modeled availability for {abs(float(cmp['DR600']['cost_vs_2N_percent'])):.1f}% less critical-power capex and {float(cmp['2N']['loss_kw_half'])-float(cmp['DR600']['loss_kw_half']):.1f} kW lower losses at half load. In exchange it gives up 1,200 s of double-contingency ride-through for about 900 s unless the batteries are enlarged, and it needs rack-to-UPS load management. It becomes the better choice as the hall grows. The catcher does not pay off with only two blocks, and parallel N+1 undoes the benefit of dual cords. Details are in design/topology_comparison.md.")
+start(8,'References')
 p('Equipment data are manufacturer catalog or manual values used as preliminary candidates. Study assumptions (impedances, cable lengths, restart times, generator reactance) are stated where they are used and are not taken from these sources.')
 style.add(ParagraphStyle('ref',fontName='Helvetica',fontSize=8.8,leading=11.6,textColor=colors.HexColor('#223842'),leftIndent=20,firstLineIndent=-20,spaceAfter=5))
 for i,(t,u) in enumerate(refs,1):

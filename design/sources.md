@@ -12,11 +12,11 @@
 
 
 ## Additional references and limits
-* Caterpillar D1250 GC, package performance EM7601, standby with fan, 60 Hz, 1,562 kVA. Diesel curve used for the fuel calculations. (document EM7601 from the Cat Electric Power media library; the saved link was incomplete, so request the sheet by number)
+* Caterpillar D1250 GC (60 Hz) spec sheet LEHE20274, package performance number EM7601, standby, 1,562 kVA / 1,250 ekW. Fuel 99.4 / 176.2 / 261.6 / 321.9 L/h at 25 / 50 / 75 / 100% load, used for the fuel calculations. https://emc.cat.com/n/api/pubdirect?media_string_id=LEHE20274-
 * Carrier 30RB-27PD, p.48, size 210 single-point XL start, 460 V without a hydronic package. MCA 422.9 A, MOCP 450 A, ICF 630.9 A; 450 A recommended fuse. Verify selected option and fault withstand on final nameplate. https://www.shareddocs.com/hvac/docs/1005/public/07/30rb-27pd.pdf
 * Eaton Pow-R-Way III busway reference. Check actual impedance, lugs, ambient and short-circuit rating. https://www.eaton.com/content/dam/eaton/products/design-guides---consultant-audience/eaton-busway-pow-r-way-design-guide-dg017002en.pdf
 * ASCO 7000 open-transition main ATS sizes. Final WCR depends on protective device and clearing time. https://www.se.com/us/en/work/support/product-support/technical-documents/7000-series/asco-7000-series-service-entrance/
-* Massachusetts electrical code, 527 CMR 12.00 based on NEC 2026. https://www.mass.gov/info-details/massachusetts-electrical-code
+* Massachusetts Electrical Code, 527 CMR 12.00, based on the 2026 edition of NFPA 70 (NEC 2026) with Massachusetts amendments, effective April 24, 2026. https://www.mass.gov/info-details/massachusetts-electrical-code
 * Southwire copper building wire for planning ampacity references. https://www.southwire.com/wire-cable/building-wire/simpull-sup-sup-thhn-thwn-2-copper/p/SPEC10000
 
 ## Redundancy comparison references (comparison/compare_topologies.py)
