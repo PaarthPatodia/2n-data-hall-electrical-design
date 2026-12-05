@@ -91,3 +91,18 @@ def test_arc_flash(protection):
     assert over == {('TX-A secondary / 52-TA line side (cleared by 52-UA at 13.8 kV)', 'n/a'),
                     ('PDU A1 415 V secondary (line side of PDU-S-A1), cleared by PDU-P-A1', 'OFF')}
     assert cal(4.184) == 1.0
+
+
+def test_chiller_breaker_matches_carrier_and_drawings(protection):
+    chk = {r['check']: r for r in rows('protection/results/protection_checks.csv')}
+    assert all(chk[c]['result'] == 'PASS' for c in chk if c.startswith('CH-A'))
+    src = (root / 'drawings' / 'draw_cad.py').read_text()
+    assert 'FUSE EACH SIDE' not in src and "('DH_FUSE', f'CH0" not in src
+
+
+def test_scenario_sensitivity_keeps_recommendation():
+    subprocess.run([sys.executable, str(root / 'comparison/scenario_sensitivity.py')], check=True, capture_output=True)
+    sens = rows('comparison/results/scenario_sensitivity.csv')
+    price = [float(r['result'].rstrip('%')) for r in sens if r['metric'] == 'DR 3x600 capex vs 2N']
+    assert max(price) < 0                      # DR 3x600 stays cheaper than 2N in every price case
+    assert not [r for r in sens if r['changes_recommendation'] == 'YES']

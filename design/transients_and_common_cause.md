@@ -4,8 +4,16 @@
 
 Two questions the steady-state models could not answer:
 
-1. Can the Cat D1250 GC sets take every load step in the outage sequence without the voltage or frequency leaving ISO 8528-5 performance class G3?
-2. How many nines are left once redundant equipment is allowed to fail together?
+1. Is every load step in the outage sequence likely to keep the Cat D1250 GC sets inside ISO 8528-5 performance class G3, on a screening basis?
+2. How many nines are left once redundant equipment is allowed to fail together, and which assumptions drive that answer?
+
+**Status of these results.** Both parts are screening and scenario estimates. They do not demonstrate G3 compliance or predict site availability.
+
+- **Frequency.** Frequency dip is not published for this generator. The screen assumes the largest step that holds G3 is 25% of rating, from ISO 8528-5 BMEP guidance, and scales frequency dip linearly from there.
+- **Voltage.** Voltage dip comes from Cat's published motor-starting curve.
+- **Set trips.** A set trip uses a rotor-only swing equation with no governor or excitation model.
+- **What would confirm it.** Cat's transient test data or a dynamic simulation would be needed to show compliance.
+- **Availability.** The availability numbers depend on literature beta factors and an assumed tank outage rate. `comparison/scenario_sensitivity.py` shows which of those change a conclusion.
 
 Scripts: [`generator/load_acceptance.py`](../generator/load_acceptance.py) and [`comparison/common_cause.py`](../comparison/common_cause.py). Both use only the Python standard library and read the existing simulation traces and the IEEE 493 model, so nothing upstream changed.
 
@@ -35,26 +43,28 @@ Each load event in the eight one-second traces is turned into a per-set step. Vo
 
 | Event | Per-set step | Voltage dip | Frequency dip (est.) | Verdict |
 |---|---|---|---|---|
-| Pickup: support load and first second of UPS walk-in | 5.7% | 0.7% | 1.6% | PASS G3 |
-| UPS rectifier walk-in, worst 1 s | 4.7% | 0.6% | 1.3% | PASS G3 |
-| Compressor start, CH01/CH02/CH03 (ICF inrush) | 12.1% | 2.3% | 3.4% | PASS G3 |
-| UPS battery recharge enabled | 3.0% | 0.4% | 0.8% | PASS G3 |
-| Running set trips at 285 s, G2 alone after shed | 25.8% | 3.1% | 13.2% | NFPA 110 only |
-| Running set trips at 420 s (during recharge) | 16.0% | 1.9% | 13.3% | NFPA 110 only |
-| Walk-in defeated (UPS on bypass or ECO at transfer) | 48.3% | 6.0% | 13.5% | NFPA 110 only |
+| Pickup: support load and first second of UPS walk-in | 5.7% | 0.7% | 1.6% | Within G3 (screen) |
+| UPS rectifier walk-in, worst 1 s | 4.7% | 0.6% | 1.3% | Within G3 (screen) |
+| Compressor start, CH01/CH02/CH03 (ICF inrush) | 12.1% | 2.3% | 3.4% | Within G3 (screen) |
+| UPS battery recharge enabled | 3.0% | 0.4% | 0.8% | Within G3 (screen) |
+| Running set trips at 285 s, G2 alone after shed | 25.8% | 3.1% | 13.2% | Outside G3 (screen) |
+| Running set trips at 420 s (during recharge) | 16.0% | 1.9% | 13.3% | Outside G3 (screen) |
+| Walk-in defeated (UPS on bypass or ECO at transfer) | 48.3% | 6.0% | 13.5% | Outside G3 (screen) |
 | Utility returns, both paths retransfer at once | −80.5% (rejection) | – | – | Vendor data |
 
-The normal restart sequence passes G3 with wide margin. The 10 s walk-in and the 75 s compressor stagger already do the job. No step overloads a set.
+On this screen the normal restart sequence stays inside G3 with wide margin. The 10 s walk-in and the 75 s compressor stagger already do the job. No step overloads a set.
 
 **The running-set trip is the weak point.** Before the shed opens, the surviving set carries 141% (285 s) or 161% (420 s) of its rating. At a 100 ms shed, the rotor alone loses 6 to 9% of speed, which uses most of the 7% G3 budget before the governor responds. The steady-state simulation could not show this.
 
 ### Proposed sequence changes (re-checked with the same screen)
 
+These are design changes worth investigating, not proven fixes. With the step limit at 20% instead of 25%, the fixed sequence no longer screens entirely inside G3 (`generator/results/g3_step_sensitivity.csv`). The result rests on the assumed step size until Cat transient data replaces it.
+
 | Change | Result |
 |---|---|
-| Wire the generator 86 lockout contacts directly to the chiller, pump and charger shunt trips (50 ms shed). The same trip signal sets the Eaton UPS input current limit to 85% until G3 is on line. | The 285 s trip becomes an 11.6% step with a 6.2% estimated dip: PASS G3. The batteries carry 178 kW for 45 s (2.2 kWh of 338 kWh). |
-| Same change for a trip during tank recharge (UPS limit 90%) | 6.6% step, 6.3% dip: PASS G3 |
-| Wire the "On Generator" input on every 9395XC so ECO is inhibited on generator, and close main ATS-B 10 s after ATS-A | If walk-in is still defeated, each block is half the hall (24.1%): PASS G3 at the 25% assumption, marginal at 20% |
+| Wire the generator 86 lockout contacts directly to the chiller, pump and charger shunt trips (50 ms shed). The same trip signal sets the Eaton UPS input current limit to 85% until spare set G3 is on line. | The 285 s trip becomes an 11.6% step with a 6.2% estimated dip and screens inside G3. The batteries carry 178 kW for 45 s (2.2 kWh of 338 kWh). |
+| Same change for a trip during tank recharge (UPS limit 90%) | 6.6% step, 6.3% dip: inside G3 on the screen |
+| Wire the "On Generator" input on every 9395XC so ECO is inhibited on generator, and close main ATS-B 10 s after ATS-A | If walk-in is still defeated, each block is half the hall (24.1%): inside G3 on the screen at the 25% assumption, outside at 20% |
 | Retransfer path A, then path B 60 s later | Each rejection drops to 40% of rating. Confirm against Cat's 100% load-rejection test data |
 
 ### NFPA 110
@@ -81,7 +91,7 @@ The IEEE 493 comparison gives 2N about 8.7 nines, but only by treating two UPS m
 
 SINTEF A26922 (2015) measured field betas of 11 to 20% for safety-system final elements, above the IEC design range. The high case is therefore not pessimistic.
 
-### Rack availability (nines)
+### Rack availability (nines, scenario estimates)
 
 | Topology | Independent | β low | β base | β high | Powered and cooled, base |
 |---|---|---|---|---|---|
@@ -96,6 +106,7 @@ What it means:
 - **Topology matters less, and diversity matters more.** 2N, DR and the catcher all collapse to the same 5.70 nines because one UPS firmware fault takes out every module however they are arranged. 2N still beats parallel N+1, but by about 0.9 nines rather than almost 4. Lowering β costs little capex: stagger UPS firmware updates and maintenance between A and B, buy the A and B ATSs from different vendors or controller generations, and keep separate battery strings and rooms.
 - **Generators on demand.** A separate check uses INL 2020 data: fail to start 2.22E-3 per demand, fail to load and run 3.31E-3 per hour. At base betas a dual-utility outage defeats two of three sets about 5.2E-5 times a year, once in roughly 19,000 years. Generator common cause doubles that rate relative to independent sets. This is the scenario where shared bulk fuel matters: separate day tanks and transfer pumps reduce β, not λ.
 - **Cooling is now the weak link.** Two of three chillers with β = 2.42% and INL chiller run-failure data give about 4.6 nines before the shared chilled-water tank and headers are counted. No public failure data was found for the tank and headers, so their outage rate is a sensitivity. At 0.01 outages per year with a 24 h repair, cooling falls to 4.27 nines, and "powered and cooled" is about 4.25 nines for every dual-path topology. The design.md SPOF list (one cooling controls panel, one tank and header system) is the place to spend money next, ahead of more electrical redundancy.
+- **Scenario check.** `comparison/scenario_sensitivity.py` runs the betas from independent to high, every planning price at ±30% and the tank and header outage rate from 0.001 to 0.05 per year. None of them changes the recommendation (keep 2N; DR 3 × 600 is the value option). Two weaknesses show up: same-model UPS and ATS pairs, and the shared tank and headers. See [topology_comparison.md](topology_comparison.md).
 
 ## 3. Why the IEC hand checks match pandapower exactly
 

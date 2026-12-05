@@ -16,7 +16,7 @@ per-set step (kW, kVA) and checked against ISO 8528-5 performance class G3:
   The screen therefore asks whether a step fits inside the largest step the engine can take while
   holding G3 (G3_STEP, set from the ISO 8528-5 BMEP guidance, see below), and scales frequency dip
   and recovery time linearly from the G3 limits for larger steps. Steps between G3_STEP and 100% of
-  rating are flagged "NFPA 110 only": the set is expected to accept them, but not within G3.
+  rating are flagged "OUTSIDE G3 (screen)": the set is expected to accept them (NFPA 110), but not within G3.
 * A running-set trip is the one event where the surviving set is briefly overloaded before the
   hardwired shed opens. That interval uses the swing equation with the published alternator rotor
   inertia (engine inertia ignored, so the drop is overstated).
@@ -96,8 +96,8 @@ def verdict(step_pu, after_pu, vdip, fdip, g3_step=None):
     if after_pu > 1.0 + 1e-9:
         return 'FAIL overload'
     if vdip <= G3['volt_dip'] and step_pu <= g3_step + 1e-9 and fdip <= G3['freq_dip'] + 1e-9:
-        return 'PASS G3'
-    return 'NFPA 110 only'
+        return 'WITHIN G3 (screen)'
+    return 'OUTSIDE G3 (screen)'
 
 
 def trace(case):
@@ -177,7 +177,7 @@ def steps(g3_step=None):
 
 
 def fixes():
-    """Sequence changes for every step that is not PASS G3, re-checked with the same screen."""
+    """Sequence changes for every step that is not WITHIN G3 (screen), re-checked with the same screen."""
     rows = []
     ups_in = b.it_input + b.protected / .95
     # Trip at 285 s: G2 goes from half of 1,769.2 kW to 1,206.9 kW.
@@ -220,11 +220,11 @@ def sensitivity():
         G3_STEP = s
         ev = steps(s) + fixes()
         res.append(dict(g3_step_percent=100 * s, events=len(ev),
-                        pass_g3=sum(e['verdict'] == 'PASS G3' for e in ev),
-                        nfpa110_only=sum(e['verdict'] == 'NFPA 110 only' for e in ev),
+                        pass_g3=sum(e['verdict'] == 'WITHIN G3 (screen)' for e in ev),
+                        nfpa110_only=sum(e['verdict'] == 'OUTSIDE G3 (screen)' for e in ev),
                         overload=sum(e['verdict'] == 'FAIL overload' for e in ev),
                         vendor_data=sum(e['verdict'] == 'VENDOR DATA' for e in ev),
-                        fixed_sequence_all_g3=all(e['verdict'] in ('PASS G3', 'VENDOR DATA') for e in fixes())))
+                        fixed_sequence_all_g3=all(e['verdict'] in ('WITHIN G3 (screen)', 'VENDOR DATA') for e in fixes())))
     G3_STEP = base
     return res
 

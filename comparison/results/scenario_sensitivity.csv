@@ -1,0 +1,36 @@
+assumption,case,value,metric,result,changes_recommendation,note
+Planning unit costs,base,as listed,DR 3x600 capex vs 2N,-9.5%,NO,base case
+Planning unit costs,one at a time,"UPS module per kVA at 1,250 kVA x 0.7",DR 3x600 capex vs 2N,-8.4%,NO,DR stays cheaper
+Planning unit costs,one at a time,"UPS module per kVA at 1,250 kVA x 1.3",DR 3x600 capex vs 2N,-10.3%,NO,DR stays cheaper
+Planning unit costs,one at a time,"Battery per usable kWh (VRLA, end of life) x 0.7",DR 3x600 capex vs 2N,-8.9%,NO,DR stays cheaper
+Planning unit costs,one at a time,"Battery per usable kWh (VRLA, end of life) x 1.3",DR 3x600 capex vs 2N,-10.0%,NO,DR stays cheaper
+Planning unit costs,one at a time,PDU 300 kVA x 0.7,DR 3x600 capex vs 2N,-9.3%,NO,DR stays cheaper
+Planning unit costs,one at a time,PDU 300 kVA x 1.3,DR 3x600 capex vs 2N,-9.6%,NO,DR stays cheaper
+Planning unit costs,one at a time,STS 400 A x 0.7,DR 3x600 capex vs 2N,-9.5%,NO,DR stays cheaper
+Planning unit costs,one at a time,STS 400 A x 1.3,DR 3x600 capex vs 2N,-9.5%,NO,DR stays cheaper
+Planning unit costs,one at a time,UPS input ATS x 0.7,DR 3x600 capex vs 2N,-10.2%,NO,DR stays cheaper
+Planning unit costs,one at a time,UPS input ATS x 1.3,DR 3x600 capex vs 2N,-8.7%,NO,DR stays cheaper
+Planning unit costs,one at a time,UPS output switchboard (fixed + per amp) x 0.7,DR 3x600 capex vs 2N,-10.0%,NO,DR stays cheaper
+Planning unit costs,one at a time,UPS output switchboard (fixed + per amp) x 1.3,DR 3x600 capex vs 2N,-8.9%,NO,DR stays cheaper
+Planning unit costs,one at a time,UPS input feeders (drawout) x 0.7,DR 3x600 capex vs 2N,-9.8%,NO,DR stays cheaper
+Planning unit costs,one at a time,UPS input feeders (drawout) x 1.3,DR 3x600 capex vs 2N,-9.1%,NO,DR stays cheaper
+Planning unit costs,all items at the bound that favours 2N,"UPS module per kVA at 1,250 kVA x 0.7, Battery per usable kWh x 0.7, PDU 300 kVA x 0.7, STS 400 A x 0.7, UPS input ATS x 1.3, UPS output switchboard x 1.3, UPS input feeders x 1.3",DR 3x600 capex vs 2N,-5.2%,NO,largest possible DR saving erosion inside +/-30 %
+Planning unit costs,"break-even (one item, 0 to 5 x)","UPS module per kVA at 1,250 kVA",Factor at which DR 3x600 capex reaches 2N,none,NO,no single price makes DR dearer than 2N
+Planning unit costs,"break-even (one item, 0 to 5 x)","Battery per usable kWh (VRLA, end of life)",Factor at which DR 3x600 capex reaches 2N,none,NO,no single price makes DR dearer than 2N
+Planning unit costs,"break-even (one item, 0 to 5 x)",PDU 300 kVA,Factor at which DR 3x600 capex reaches 2N,none,NO,no single price makes DR dearer than 2N
+Planning unit costs,"break-even (one item, 0 to 5 x)",STS 400 A,Factor at which DR 3x600 capex reaches 2N,none,NO,no single price makes DR dearer than 2N
+Planning unit costs,"break-even (one item, 0 to 5 x)",UPS input ATS,Factor at which DR 3x600 capex reaches 2N,x 4.60,NO,outside the +/-30 % range
+Planning unit costs,"break-even (one item, 0 to 5 x)",UPS output switchboard (fixed + per amp),Factor at which DR 3x600 capex reaches 2N,none,NO,no single price makes DR dearer than 2N
+Planning unit costs,"break-even (one item, 0 to 5 x)",UPS input feeders (drawout),Factor at which DR 3x600 capex reaches 2N,none,NO,no single price makes DR dearer than 2N
+Planning unit costs,base,as listed,Catcher 2+1 capex vs 2N,+25.2%,NO,catcher stays above 2N in every one-at-a-time case
+Common-cause beta factors,independent,independent betas,Rack nines: 2N / DR 3x600 / parallel N+1,8.69 / 8.69 / 4.86,NO,2N lead over parallel N+1 3.83 nines
+Common-cause beta factors,low,low betas,Rack nines: 2N / DR 3x600 / parallel N+1,6.34 / 6.34 / 4.85,NO,2N lead over parallel N+1 shrinks to 1.50 nines; 2N and DR stay tied
+Common-cause beta factors,base,base betas,Rack nines: 2N / DR 3x600 / parallel N+1,5.70 / 5.70 / 4.80,NO,2N lead over parallel N+1 shrinks to 0.89 nines; 2N and DR stay tied
+Common-cause beta factors,high,high betas,Rack nines: 2N / DR 3x600 / parallel N+1,5.35 / 5.35 / 4.75,NO,2N lead over parallel N+1 shrinks to 0.59 nines; 2N and DR stay tied
+Common-cause beta factors,"base, by group","ups, main_ats",Largest added downtime (min/yr),"0.60, 0.36",NO,weakness: same-model UPS and ATS pairs; diversity beats topology
+Shared tank and header outage rate,sensitivity,"0.001 per year, 24 h repair","Cooling nines / powered and cooled nines (2N, base betas)",4.54 / 4.51,NO,cooling limits the hall
+Shared tank and header outage rate,sensitivity,"0.003 per year, 24 h repair","Cooling nines / powered and cooled nines (2N, base betas)",4.46 / 4.44,NO,cooling limits the hall
+Shared tank and header outage rate,sensitivity,"0.01 per year, 24 h repair","Cooling nines / powered and cooled nines (2N, base betas)",4.27 / 4.25,NO,cooling limits the hall
+Shared tank and header outage rate,sensitivity,"0.03 per year, 24 h repair","Cooling nines / powered and cooled nines (2N, base betas)",3.96 / 3.96,NO,cooling limits the hall
+Shared tank and header outage rate,sensitivity,"0.05 per year, 24 h repair","Cooling nines / powered and cooled nines (2N, base betas)",3.79 / 3.78,NO,cooling limits the hall
+Shared tank and header outage rate,break-even,0.0007 per year,Tank downtime = 2N electrical downtime,"one 24 h outage every 1,369 years",NO (exposes a weakness),"any plausible tank/header rate makes cooling, not power, the limit"

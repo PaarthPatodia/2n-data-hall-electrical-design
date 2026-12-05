@@ -44,7 +44,7 @@ DEV = {
                    isd=3.0, tsd=0.25, ii=None, arms=2.5, interrupting_ka=85, short_time_ka=85, source='P1, P2'),
     'UPS-OUT-A': d.PXR('UPS-OUT-A', 'magnum', 'Magnum PXR MPS-820, PXR 25 (UPS-A output)', In=2000, Ir=2000, tr=4,
                        isd=3.0, tsd=0.20, ii=None, arms=2.5, interrupting_ka=85, short_time_ka=85, source='P1, P2'),
-    'CH-A': d.PXR('CH-A', 'pd', 'Power Defense PDG3 600 A frame, PXR 25, 65 kA (chiller ATS feeder)', In=600, Ir=450,
+    'CH-A': d.PXR('CH-A', 'pd', 'Power Defense PDG3 600 A frame, PXR 25, 65 kA (chiller ATS feeder, 450 AT per Carrier MOCP)', In=600, Ir=450,
                   tr=4, isd=4.0, tsd=0.20, ii=12.0, override=7200, arms=2.5, interrupting_ka=65, source='P3, P4'),
     'MU-IN-A': d.PXR('MU-IN-A', 'pd', 'Power Defense PDG3 250 A frame, PXR 25, 65 kA (MU-A input)', In=250, Ir=250,
                      tr=4, isd=4.0, tsd=0.20, ii=17.6, override=4400, arms=2.5, interrupting_ka=65, source='P3'),
@@ -253,6 +253,16 @@ def protection_checks():
         DEV['PDU-S-A1'].Ir <= 600, 'NEC 2026 Table 450.3(B) note 1')
     t_pdu = DEV['PDU-P-A1'].band(12 * pdu_p)[0]
     add('PDU-P-A1 rides through PDU inrush (12 x FLA, 0.1 s)', f'{t_pdu:.2f} s', '> 0.10 s', t_pdu > 0.1, 'IEEE 242 inrush point')
+    ch = DEV['CH-A']
+    add('CH-A long delay within Carrier 30RB210 MOCP and above MCA (NEC 440.22)', f'{ch.Ir} A',
+        f"{d.CHILLER['mca_a']} A <= Ir <= {d.CHILLER['mocp_a']} A", d.CHILLER['mca_a'] <= ch.Ir <= d.CHILLER['mocp_a'],
+        'Carrier 30RB-27PD p.48 (MOCP = maximum overcurrent protection, breaker or fuse)')
+    t_icf = ch.band(d.CHILLER['icf_a'])[0]
+    add('CH-A rides through compressor start (ICF for 10 s, assumed)', f'{t_icf:.0f} s', '> 10 s', t_icf > 10,
+        'Carrier ICF 630.9 A; start duration is an assumption')
+    pk = min(ch.isd * ch.Ir * (1 - 0.05), ch.override * 0.85)
+    add('CH-A short delay and override above 2 x ICF (asymmetric start peak)', f'{pk:,.0f} A', f">= {2 * d.CHILLER['icf_a']:,.0f} A",
+        pk >= 2 * d.CHILLER['icf_a'], 'lowest pickup including tolerance')
     sus1 = d.GEN['sustained_pu'] * d.GEN['rated_a']
     qg = DEV['QG1']
     add('QG1 short delay picks up on one set sustained current', f'{sus1:,.0f} A', f">= {qg.isd * qg.Ir * 1.05:,.0f} A",

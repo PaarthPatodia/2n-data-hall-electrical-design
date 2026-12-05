@@ -7,5 +7,8 @@ check,value,limit,result,basis
 PDU primary within NEC 450.3(B) (250 % with secondary protection),500 A,<= 902 A,PASS,NEC 2026 Table 450.3(B)
 "PDU secondary within NEC 450.3(B) (125 %, next standard size)",600 A,125 % = 522 A -> 600 A,PASS,NEC 2026 Table 450.3(B) note 1
 "PDU-P-A1 rides through PDU inrush (12 x FLA, 0.1 s)",1.34 s,> 0.10 s,PASS,IEEE 242 inrush point
+CH-A long delay within Carrier 30RB210 MOCP and above MCA (NEC 440.22),450 A,422.9 A <= Ir <= 450 A,PASS,"Carrier 30RB-27PD p.48 (MOCP = maximum overcurrent protection, breaker or fuse)"
+"CH-A rides through compressor start (ICF for 10 s, assumed)",51 s,> 10 s,PASS,Carrier ICF 630.9 A; start duration is an assumption
+CH-A short delay and override above 2 x ICF (asymmetric start peak),"1,710 A",">= 1,262 A",PASS,lowest pickup including tolerance
 QG1 short delay picks up on one set sustained current,"5,640 A",">= 4,620 A",PASS,Cat D1250 GC: 300 % sustained (PM excitation)
 GF-A short delay picks up on one set sustained current,"5,640 A",">= 7,560 A",FLAG,"GF-A short delay 2.0 x Ir = 7,200 A, +5 % tolerance"

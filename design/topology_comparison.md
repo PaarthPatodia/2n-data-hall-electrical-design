@@ -57,9 +57,27 @@ These absolute nines are far too optimistic for a real site. The model assumes i
 
 ## Recommendation
 
-**Keep 2N for this 1 MW hall.** It ties distributed redundant on availability and has the longest battery ride-through in the double contingency. It also has the simplest operation: two physically separate paths, either UPS able to carry the hall, and no rack-to-UPS load balancing to manage. Its premium over a right-sized DR is about $170k, roughly 1% of a $17.6M/MW greenfield build, and about $15,000 a year in losses. At 1 MW that buys a lot of operational simplicity.
+**Keep 2N for this 1 MW hall.** The capex and availability figures are scenario estimates, and the sensitivity below shows the recommendation holds across their plausible ranges. 2N ties distributed redundant on availability and has the longest battery ride-through in the double contingency. It also has the simplest operation: two physically separate paths, either UPS able to carry the hall, and no rack-to-UPS load balancing to manage. Its premium over a right-sized DR is about $170k, roughly 1% of a $17.6M/MW greenfield build, and about $15,000 a year in losses. At 1 MW that buys a lot of operational simplicity.
 
 **DR 600 is the value-engineering alternative.** Use it if UPS capex or efficiency becomes a driver, or as the hall grows past about 2–3 MW, where three-to-make-two runs at 67% utilization against 50% and the savings scale. It needs load management rules (each UPS below 67% of the pair loads), a third UPS input ATS and, if the 1,200 s double-contingency ride-through must be kept, an extra 82 kWh of battery. **Do not use parallel N+1** for a dual-corded hall at this tier. Its shared input and output switchgear undo the benefit of dual cords. **The catcher** does not pay off below several blocks.
+
+## Scenario estimates: which assumptions matter
+
+The dollar values and nines above are **scenario estimates**, not predictions. UPS, battery, PDU, STS, ATS and switchboard prices are planning assumptions, the common-cause betas are literature ranges, and the shared chilled-water tank has no public failure data. `comparison/scenario_sensitivity.py` asks whether any plausible value of those assumptions changes the recommendation or exposes a weakness. Results: `comparison/results/scenario_sensitivity.csv`.
+
+| Assumption and range | What happens | Changes the recommendation? |
+|---|---|---|
+| Each planning price ±30%, one at a time | DR 3 × 600 stays 8.4–10.3% cheaper than 2N | No |
+| All prices at the ±30% bound that favours 2N | DR saving shrinks to 5.2% | No |
+| One price moved 0–5× on its own | Only the UPS input ATS (at 4.6×) erases the DR saving | No |
+| Common-cause betas, independent to high | 2N and DR stay tied (8.69 to 5.35 nines); 2N's lead over parallel N+1 shrinks from 3.8 to 0.6 nines | No, but it exposes a weakness: same-model UPS and ATS pairs dominate |
+| Shared tank and header outages, 0.001–0.05 per year | Cooling 4.5 to 3.8 nines; powered and cooled 4.5 to 3.8 nines for 2N | No, but it exposes a weakness: above 0.0007 per year (one 24 h outage every ~1,400 years) cooling, not power, limits the hall |
+
+What this means:
+
+- **The cost ranking is robust; the size of the saving is not.** DR 3 × 600 is cheaper than 2N in every price scenario, by 5 to 10%. Keeping 2N is a choice to pay that premium for the longer double-contingency ride-through (1,200 s against about 900 s) and simpler operation. It doesn't depend on the price assumptions.
+- **Betas change the absolute nines by about three, but not the ranking.** What they expose is that same-model UPS and ATS pairs dominate the downtime. Vendor or firmware diversity between A and B is the next thing to investigate.
+- **The shared chilled-water tank and headers are the real limit.** For any outage rate a designer would accept as plausible, cooling unavailability exceeds 2N electrical unavailability. Isolation valves, looped headers and a tank bypass are worth more than any further electrical change.
 
 ## Data and assumptions
 

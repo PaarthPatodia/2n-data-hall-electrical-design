@@ -26,12 +26,12 @@ def test_generator_load_acceptance():
     # charging) stays inside ISO 8528-5 G3 on two sets.
     assert not [s for s in steps if s['verdict'] == 'FAIL overload']
     normal = [s for s in steps if 'trip' not in s['event'] and 'defeated' not in s['event'] and 'retransfer' not in s['event']]
-    assert normal and all(s['verdict'] == 'PASS G3' for s in normal)
+    assert normal and all(s['verdict'] == 'WITHIN G3 (screen)' for s in normal)
     # The running-set trip is the step that misses G3 with the current 100 ms shed...
     trips = [s for s in steps if s['event'].startswith('Running set trips')]
-    assert len(trips) == 2 and all(s['verdict'] == 'NFPA 110 only' for s in trips)
+    assert len(trips) == 2 and all(s['verdict'] == 'OUTSIDE G3 (screen)' for s in trips)
     # ...and the proposed sequence brings every electrical step back inside G3.
-    assert all(f['verdict'] in ('PASS G3', 'VENDOR DATA') for f in fixes)
+    assert all(f['verdict'] in ('WITHIN G3 (screen)', 'VENDOR DATA') for f in fixes)
     # The Cat 0.6 pf curve and the x'd hand check agree within one point of dip on every step.
     for s in steps + fixes:
         if s['voltage_dip_percent']:
