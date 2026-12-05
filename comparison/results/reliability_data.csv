@@ -1,0 +1,13 @@
+key,failures_per_year,repair_hours,ieee_493_2007
+utility,1.95623046,1.32,"8.6.1 utility supply, MTBF 4478 h, MTTR 1.32 h"
+tx_liquid,0.00111,5.0,"E38-221 transformer, liquid, non-forced air, <=3000 kVA"
+tx_dry_pdu,0.00022,3.826,"E38-111 transformer, dry, air cooled, <=500 kVA (MDT)"
+ats,0.03187,1.64,"E34-110 automatic transfer switch, >600 A, <=600 V"
+bus_lv,0.00949,7.29,"E36-110 switchgear, bare bus, <=600 V"
+panel_bus,0.00158,3.182,"E36-210 switchgear, insulated bus, <=600 V (MDT)"
+cb_drawout,0.00185,0.5,"E12-421 breaker, 600 V drawout, >600 A, normally closed"
+cb_mccb,2e-05,3.098,"E12-211 breaker, 600 V fixed incl. molded case, <=600 A, n.c. (MDT)"
+rectifier,0.00447,16.0,"E32-000 rectifiers, all types"
+inverter,0.00482,26.0,"E25-000 inverters, all types"
+sts,0.00225,13.0,"E34-800 static transfer switch, class total"
+generator,0.1235,18.28,"E18-122 diesel generator, standby"

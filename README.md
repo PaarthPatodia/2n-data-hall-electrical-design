@@ -20,7 +20,7 @@ This project answers that question with a complete preliminary electrical design
 | Fuel | 15,000 L gives 24.6 h at the full recovery peak, about 28.5 h at the sustained two-chiller load |
 | Outage simulation | Full IT and cooling through a utility loss, either generator-bus fault with the spare available, and a running-generator trip. The double contingency (bus fault plus spare unavailable) runs on batteries for 1,200 s and is reported, not hidden |
 
-Start with the [design report](report/Design_Report.pdf) (7 pages, references on page 7) and the [one-line drawing set](drawings/One_Line_Set.pdf) (3 sheets, ANSI D).
+Start with the [design report](report/Design_Report.pdf) (8 pages, references on page 8) and the [one-line drawing set](drawings/One_Line_Set.pdf) (3 sheets, ANSI D).
 
 ## Figures
 
@@ -52,15 +52,31 @@ In the nominal case the generators pick up the hall at 30 s, the compressors res
 
 Full per-second traces are in [`simulation/`](simulation/) and the summary in [`simulation/summary.csv`](simulation/summary.csv).
 
+## Why 2N? Comparison with N+1 alternatives
+
+[`comparison/compare_topologies.py`](comparison/compare_topologies.py) compares the 2N design with distributed redundant (three to make two, at 750 and 600 kVA), a block-redundant catcher with STSs, and parallel N+1. It covers equipment, installed kVA, capital cost, losses, IEEE 493 availability and the eight outage scenarios above. The write-up is [`design/topology_comparison.md`](design/topology_comparison.md).
+
+![Topology comparison](docs/figures/topology_comparison.png)
+
+| | 2N (current) | DR, 3 × 600 kVA | Catcher 2+1 | Parallel N+1 |
+|---|---|---|---|---|
+| Critical-power capex | $1.79M | −9.5% | +25% | −5.4% |
+| Losses at 50% IT | 48.9 kW | 41.5 kW | 46.4 kW | 46.4 kW |
+| Rack availability (independent failures) | 8.7 nines | 8.7 nines | 8.3 nines | 4.9 nines |
+| Double contingency (bus fault, spare unavailable) | 1,200 s | 907 s | 600 s | 900 s |
+
+Recommendation: keep 2N at 1 MW. Distributed redundant matches its availability for about 10% less critical-power capex, but it gives up about a quarter of the double-contingency ride-through unless the batteries are enlarged, and it needs rack-to-UPS load management. It becomes the better choice as the hall grows. Parallel N+1 puts a single switchboard behind both cords, and the catcher does not pay off at two blocks.
+
 ## Repository structure
 
 ```
 .
-├── design/        Design basis: basis.py (shared constants), design.md (operating design and SPOF review), sources.md (manufacturer references)
+├── design/        Design basis: basis.py (shared constants), design.md (operating design and SPOF review), topology_comparison.md, sources.md (manufacturer references)
 ├── drawings/      One-line set: E-001 legend/notes, E-101 sources, E-102 distribution as DXF and DWG, combined PDF, and draw_cad.py (ezdxf generator)
 ├── workbook/      Electrical_Schedules.xlsx (formula-driven load, feeder, fault and fuel schedules) and its authoring script
 ├── study/         network_study.py (pandapower load flow + IEC 60909 fault study with ANSI hand checks) and results/ CSVs
 ├── simulation/    simulate.py (one-second outage model), check_cases.py (trace audits), eight CSV traces and summary.csv
+├── comparison/    compare_topologies.py (2N vs DR, catcher and parallel N+1: cost, losses, IEEE 493 availability, outage cases) and results/ CSVs
 ├── report/        Design_Report.pdf, make_report.py and the outage figure
 ├── tests/         pytest regression tests (run by .github/workflows/tests.yml)
 └── docs/figures/  Images used in this README
@@ -77,7 +93,8 @@ pip install -r requirements.txt
 python simulation/simulate.py       # regenerate the eight outage traces and summary.csv
 python simulation/check_cases.py    # audit traces: machine states, shedding, energy conservation
 python study/network_study.py       # load flow and fault study -> study/results/
-python report/make_report.py        # rebuild report/Design_Report.pdf (after the two steps above)
+python comparison/compare_topologies.py   # 2N vs N+1 alternatives -> comparison/results/
+python report/make_report.py        # rebuild report/Design_Report.pdf (after the steps above)
 python drawings/draw_cad.py         # rebuild the DXF sheets and One_Line_Set.pdf
 python -m pytest -q                 # all regression tests
 ```
