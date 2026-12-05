@@ -37,3 +37,22 @@
 * D. Kang et al., Estimation of Alpha Factor Parameters for Emergency Diesel Generator, KNS 2017 (EDG alpha-2 = 0.021, CCCG 2). https://www.kns.org/files/pre_paper/17/66%EA%B0%95%EB%8C%80%EC%9D%BC.pdf
 * IEC 61508-6:2010 Annex D Table D.4 (beta 0.5-5% logic, 1-10% sensors and final elements), as summarised in SINTEF A26922 (2015), which also reports field betas of 11-20% for final elements. https://www.sintef.no/globalassets/project/pds/reports/sintef-a26922-common-cause-failures-in-safety-instrumented-systems-beta....pdf
 * Utility common-cause beta (10%), tank/header outage rate (0.001-0.05/yr), chiller and pump repair time (24 h), shed time (100 ms) and the 25% G3 step are study assumptions.
+
+## Protection references (protection/, study/hand_calc.py)
+Numbers match the [P#] tags in protection/devices.py.
+* [P1] Eaton TD013172EN, Magnum PXR time-current curves (PXR 20/25/35 setting ranges, pickup and time tolerances). https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/circuit-breakers/magnum-pxr/magnum-pxr-tcc-td013172en-2023_05.pdf
+* [P2] Eaton MN013016EN, Magnum PXR circuit breaker user manual, Table 1 (MPS-820/825/840: 85 kA interrupting and short-time at 480 V).
+* [P3] Eaton MN012007EN, Power Xpert Release trip units for Power Defense breakers (PXR 25 ranges: PDG3 Isd 1.5-12 x Ir, Ii up to 12 x In, 7,200 A override; PDG4 Ii 2-8.5 x In, 6,800 A override). https://www.eaton.com.cn/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/power-defense-molded-case-circuit-breakers/power-xpert-release-trip-units-for-power-defense-mn012007en.pdf
+* [P4] Eaton TD012065EN, Power Defense frame 3 curves, Figs. 16-17 (instantaneous clearing 0.02-0.05 s). https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/power-defense-molded-case-circuit-breakers/power-defense-time-current-curve-frame3-pd3-td012065en.pdf
+* [P5] Eaton TD012064EN, Power Defense frame 2 curves, Fig. 66 (50 A fixed thermal-magnetic, digitized) and Table 5 (PDG2 35 kA at 480 V). https://www.eaton.com.cn/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/power-defense-molded-case-circuit-breakers/power-defense-time-current-curve-frame2-pd2-td012064en.pdf
+* [P6] Eaton IA01200002E, Selective coordination application paper, Table 1 (PDG4 PXR over PDG2 thermal-magnetic, 12.0 kA). https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/selective-coordination-application-paper-ia01200002e.pdf
+* [P7] Eaton CA08104001E, Consulting Application Guide, Tab 26 (Magnum instantaneous clearing 60-75 ms; ARMS settings 2.5-10 x In, about 40 ms).
+* [P8] Eaton IM02602007E, EDR-5000 instruction manual (51P pickup 0.02-40 x In, time multiplier 0.02-20, IEEE curves, voltage restraint; 50P definite time).
+* [P9] IEEE C37.112 extremely inverse curve constants, as printed in Eaton TD013172EN.
+* Eaton TP08324002E, Arc flash energy reduction techniques (background for the mitigation options). https://www.eaton.com/content/dam/eaton/services/eess/eess-documents/arc-flash-energy-reduction-techniques-tp08324002e.pdf
+* Caterpillar D1250 GC generator set data sheet, alternator E3875L4, 480 V, dated 2026-03-30 (in the D1250 GC submittal linked above): X''d 0.0726, X'd 0.1539, X2 0.118 pu, T''d 0.018 s, T'd 0.271 s, Ta 0.026 s, 300 % sustained short-circuit current.
+* Eaton 9395XC installation and operation manual (listed above): inverter overload above 150 % for 300 ms; transfer to bypass on a load fault.
+* IEEE Std 1584-2018, Guide for Performing Arc-Flash Hazard Calculations. Coefficient tables cross-checked against the MIT-licensed `arcflash` crate v0.1.1 (https://crates.io/crates/arcflash); protection/ieee1584.py reproduces Annex D.1 and D.2.
+* IEEE Std C57.109-2018 (transformer through-fault duration, Category III) and IEEE Std 242-2001 (inrush point 12 x FLA for 0.1 s).
+* NEC 2026 (527 CMR 12.00) 240.87 arc energy reduction; 450.3(A)/(B) transformer overcurrent limits.
+* NEC Chapter 9 Table 9 (AC resistance and reactance of 600 V cables), used by study/hand_calc.py.

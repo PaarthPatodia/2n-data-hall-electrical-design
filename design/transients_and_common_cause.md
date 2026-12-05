@@ -105,9 +105,9 @@ Real differences come from changing the method or the data, and the repository a
 
 - The ANSI/IEEE first-cycle column (E = 1.0 pu, no c or K factors) differs from IEC by 7 to 9% at the 480 V buses.
 - In this study, Cat's tested voltage-dip curve and the x'd formula differ by about 0.1 point at the actual steps and by about 1 point (14.2% versus 13.3%) for a step equal to the full set rating. One comes from a test, the other from a reactance.
-- The generator subtransient reactance was assumed (0.15 pu). Cat's published X''d for this alternator is 0.0726 pu, which roughly doubles the generator-mode fault current. The protection-coordination work is correcting this in `study/network_study.py`.
+- The generator subtransient reactance was assumed (0.15 pu). Cat's published X''d for this alternator is 0.0726 pu, which roughly doubles the generator-mode fault current. `study/network_study.py` now uses the Cat data: two-set fault current at GA went from 27.3 kA to 53.3 kA.
 
-An independent check would use a different method, such as the MVA method or a full ANSI C37 E/X calculation with X/R multipliers. It could also use different data, such as vendor impedances or a commercial tool like ETAP or SKM. Agreement within a few percent would then mean something.
+An independent check would use a different method, such as the MVA method or a full ANSI C37 E/X calculation with X/R multipliers. It could also use different data, such as vendor impedances or a commercial tool like ETAP or SKM. Agreement within a few percent would then mean something. `study/hand_calc.py` is now that check: a per-unit calculation with no shared code and NEC Chapter 9 conductor data. It agrees within 0.1% on utility-fed buses and about 1% on generator-fed buses; see [protection.md](protection.md).
 
 ## References
 

@@ -4,8 +4,8 @@ Run from any directory:  python study/network_study.py
 Writes CSV results to study/results/. Requires pandapower (see requirements.txt).
 
 Scope and honesty notes
-- Balanced positive-sequence model. Impedances, cable lengths, transformer data,
-  generator subtransient reactance and breaker ratings are STUDY ASSUMPTIONS listed
+- Balanced positive-sequence model. Impedances, cable lengths, transformer data
+  and breaker ratings are STUDY ASSUMPTIONS listed
   below, not manufacturer or utility data.
 - UPS units are modeled as the v0.2 build did: for load flow, each UPS splits the
   network in two (input load = output / efficiency + charger input; output is an
@@ -14,7 +14,8 @@ Scope and honesty notes
   current from the utility or generators. Inverter-fed fault current is NOT
   modeled (manufacturer current/time envelope required).
 - Generators are an ideal slack at the generator bus for load flow and an IEC
-  60909 synchronous source (assumed X''d) for faults. Utility and generators are
+  60909 synchronous source for faults, using Caterpillar's published D1250 GC
+  alternator data (X''d = 0.0726 pu). Utility and generators are
   never paralleled (open-transition ATS), so the two fault modes are separate.
 - Motor contribution is added outside pandapower as a conservative 4 x FLA
   allowance at the 480 V load buses (ANSI-style first-cycle screen).
@@ -39,7 +40,11 @@ TX = dict(sn_mva=2.5, vn_hv_kv=13.8, vn_lv_kv=0.48, vk_percent=5.75, vkr_percent
           pfe_kw=3.0, i0_percent=0.3)          # 2.5 MVA, 5.75 % Z, X/R ~ 6
 PDU = dict(sn_mva=0.3, vn_hv_kv=0.48, vn_lv_kv=0.415, vk_percent=4.0, vkr_percent=1.0,
            pfe_kw=0.8, i0_percent=0.4)
-GEN = dict(sn_mva=1.5625, p_mw=1.25, xdss_pu=0.15, xr=20.0, cos_phi=0.8)  # Cat D1250 class, X''d assumed
+# Cat D1250 GC, alternator frame E3875L4, 480 V (Cat generator data sheet, 2026-03-30): 1,563 kVA,
+# X''d = 0.0726 pu, X2 = 0.118 pu, Ta = 0.026 s, 25,990 A instantaneous 3-phase fault current, 300 % sustained.
+# Armature resistance from Ta = X2 / (omega Ra) gives X''d / Ra = 6.0.
+GEN_XR = 0.0726 / (0.118 / (2 * math.pi * 60 * 0.026))
+GEN = dict(sn_mva=1.563, p_mw=1.25, xdss_pu=0.0726, xr=GEN_XR, cos_phi=0.8)
 # Conductor data per set (NEC Ch.9 Table 9 style values, Cu in PVC, ohm/km) and 75 C ampacity per set (kA)
 COND = {
     '500': (0.0886, 0.128, 0.380), '300': (0.144, 0.135, 0.285), '250': (0.171, 0.135, 0.255),
@@ -298,7 +303,14 @@ def short_circuit():
 
 
 def hand_checks(results):
-    """Two-method comparison at three buses.
+    """Model set-up check (NOT an independent hand calculation).
+
+    This function rebuilds the same IEC 60909 impedances and correction factors that are fed to pandapower,
+    so it agrees with pandapower to rounding error. That proves the network was entered correctly. The
+    independent per-unit hand calculation, written from nameplate values with no shared code, is
+    study/hand_calc.py (results in study/results/independent_hand_calc.csv).
+
+    Two-method comparison at three buses.
 
     ANSI/IEEE-style (IEEE 551 / C37 first-cycle, simplified): prefault E = 1.0 pu, I = E / (sqrt3 |Z|),
     no voltage factor, no impedance correction factors. IEC 60909: c_max = 1.10 (LV, 10 % tolerance)
@@ -342,14 +354,14 @@ def hand_checks(results):
     iec = c * .48 / (math.sqrt(3) * abs(kg * zg / 2))
     rows.append(dict(bus='GA_480', case='generators_2_sets', ansi_style_ka=round(ansi, 3), iec_hand_ka=round(iec, 3),
                      pandapower_ka=round(sw('GA_480', g), 3), iec_hand_vs_pandapower_percent=round(100 * (sw('GA_480', g) - iec) / iec, 3),
-                     iec_vs_ansi_percent=round(100 * (iec - ansi) / ansi, 2), x_over_r=GEN['xr']))
+                     iec_vs_ansi_percent=round(100 * (iec - ansi) / ansi, 2), x_over_r=round(GEN['xr'], 2)))
     # ANSI low-voltage power circuit breaker multiplying factor (test X/R 6.6) at the TX secondary
     def mf(xr):
         return max(1.0, (1 + math.exp(-math.pi / xr)) / (1 + math.exp(-math.pi / 6.6)))
     xr_tx, xr_g = rows[1]['x_over_r'], GEN['xr']
     return rows, dict(tx_secondary_x_over_r=xr_tx, tx_secondary_lvpcb_factor=round(mf(xr_tx), 3),
                       tx_secondary_ansi_adjusted_ka=round(rows[1]['ansi_style_ka'] * mf(xr_tx), 2),
-                      generator_bus_x_over_r=xr_g, generator_bus_lvpcb_factor=round(mf(xr_g), 3),
+                      generator_bus_x_over_r=round(xr_g, 2), generator_bus_lvpcb_factor=round(mf(xr_g), 3),
                       generator_bus_ansi_adjusted_ka=round(rows[3]['ansi_style_ka'] * mf(xr_g), 2))
 
 

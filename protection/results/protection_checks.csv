@@ -1,0 +1,11 @@
+check,value,limit,result,basis
+52-UA clears below TX-A through-fault damage curve,min margin 1.4 s,> 0 s,PASS,IEEE C57.109 Category III infrequent-fault curve
+"52-UA rides through TX-A inrush (12 x FLA, 0.1 s)",1.26 s,> 0.10 s,PASS,IEEE 242 inrush point
+52-UA 50P above maximum 480 V through-fault (x1.6 asymmetry),"3,000 A",">= 2,894 A",PASS,secondary faults left to 52-TA
+52-UA 50P below minimum 13.8 kV fault (100 MVA),"3,000 A","< 4,180 A",PASS,primary-side faults cleared instantaneously
+52-TA long-delay pickup within NEC 450.3(A) secondary limit,"3,200 A","<= 125 % FLA = 3,759 A",PASS,527 CMR 12.00 / NEC 2026 450.3(A)
+PDU primary within NEC 450.3(B) (250 % with secondary protection),500 A,<= 902 A,PASS,NEC 2026 Table 450.3(B)
+"PDU secondary within NEC 450.3(B) (125 %, next standard size)",600 A,125 % = 522 A -> 600 A,PASS,NEC 2026 Table 450.3(B) note 1
+"PDU-P-A1 rides through PDU inrush (12 x FLA, 0.1 s)",1.34 s,> 0.10 s,PASS,IEEE 242 inrush point
+QG1 short delay picks up on one set sustained current,"5,640 A",">= 4,620 A",PASS,Cat D1250 GC: 300 % sustained (PM excitation)
+GF-A short delay picks up on one set sustained current,"5,640 A",">= 7,560 A",FLAG,"GF-A short delay 2.0 x Ir = 7,200 A, +5 % tolerance"
