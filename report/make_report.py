@@ -13,6 +13,10 @@ summary=read('summary')
 def study(stem):
     with (root/'study'/'results'/(stem+'.csv')).open() as f:return list(csv.DictReader(f))
 cmp={r['topology']:r for r in csv.DictReader((root/'comparison'/'results'/'summary.csv').open())}
+def res(folder,stem):
+    with (root/folder/'results'/(stem+'.csv')).open() as f:return list(csv.DictReader(f))
+gls=res('generator','load_steps');gfx=res('generator','sequence_fixes')
+ccs={r['topology']:r for r in res('comparison','common_cause_summary')};ccg=res('comparison','common_cause_by_group')
 cmp_out={(r['topology'],r['case']):r for r in csv.DictReader((root/'comparison'/'results'/'outage_cases.csv').open())}
 lf=study('load_flow_summary');fc=study('fault_currents');hc=study('hand_checks');af=study('ansi_factor')[0]
 fig,axs=plt.subplots(2,1,figsize=(8.2,4.15),sharex=True)
@@ -98,7 +102,7 @@ tab([spof[0]]+[[Paragraph(c,style['cell']) for c in row] for row in spof[1:]],[1
 p('The electrical paths are now independent; these shared mechanical and control elements are not, so the design does not claim full 2N independence.')
 p('What still controls a real installation','sub')
 p('Obtain actual utility fault current and X/R, transformer impedance and tolerances, generator decrement curves, UPS inverter/bypass fault behavior, and equipment withstand ratings. Complete short-circuit duty, time-current coordination, bus differential zones, ground-fault protection and breaker-failure logic for every operating mode. The one-line is an editable concept drawing. The section-fault cases assume successful isolation and transfer.')
-p('Check selected coil and pump curves, chiller restart and minimum-flow guarantees, tank stratification, ATS transfer gaps, drive ride-through and controls power. Simulated steady kW and one-second energy balances cannot demonstrate subsecond voltage or frequency recovery. Obtain chiller starting kVA, generator step-load acceptance and UPS rectifier walk-in response.')
+p('Check selected coil and pump curves, chiller restart and minimum-flow guarantees, tank stratification, ATS transfer gaps, drive ride-through and controls power. Page 8 screens load steps; obtain Cat transient data, chiller starting kVA and UPS walk-in response.')
 p('Massachusetts enforces 527 CMR 12.00 (NEC 2026 with state amendments, effective April 24, 2026) [13]. Verify installation details, conductor derating, emergency-load classification, motor circuits, protection, grounding and fuel permits against the site before procurement.')
 
 refs=[
@@ -119,6 +123,12 @@ refs=[
  ('IEEE Std 551-2006 (Violet Book), Recommended Practice for Calculating AC Short-Circuit Currents in Industrial and Commercial Power Systems.',None),
  ('IEEE Std 493-2007 (Gold Book), Recommended Practice for the Design of Reliable Industrial and Commercial Power Systems, Table 10-4 and subclause 8.6.',None),
  ('L. Thurner et al., "pandapower: An Open-Source Python Tool for Convenient Modeling, Analysis, and Optimization of Electric Power Systems," IEEE Trans. Power Systems, vol. 33, no. 6, pp. 6510-6521, 2018.','https://doi.org/10.1109/TPWRS.2018.2829021'),
+ ('Caterpillar, D1250 GC generator data, package EM7601, frame E3875L4 (X\'d, motor starting curve, rotor inertia, BMEP), in the D1250 GC submittal.','https://www.depco.com/wp-content/uploads/2026/05/D1250GC-Submittal.pdf'),
+ ('ISO 8528-5, Reciprocating internal combustion engine driven a.c. generating sets, Part 5: Generating sets, Table 4 and Figure 6.',None),
+ ('Caterpillar, Transient Performance Specifications for Diesel Generator Sets, LEXE22885-00, 2024.','https://www.cat.com/en_US/by-industry/electric-power/Articles/White-papers/transient-performance-specifications-for-diesel-generator-sets.html'),
+ ('Idaho National Laboratory, CCF Parameter Estimations, 2020 Update, INL/EXT-21-62940 Rev. 1, and Industry-Average Performance for Components, INL/EXT-21-65055.','https://nrcoe.inl.gov/publicdocs/CCF/ccfparamest2020rev1.pdf'),
+ ('IEC 61508-6:2010 Annex D, as summarised in SINTEF A26922, Common Cause Failures in Safety Instrumented Systems, 2015.','https://www.sintef.no/globalassets/project/pds/reports/sintef-a26922-common-cause-failures-in-safety-instrumented-systems-beta....pdf'),
+ ('D. Kang et al., Estimation of Alpha Factor Parameters for Emergency Diesel Generator, Korean Nuclear Society, 2017.','https://www.kns.org/files/pre_paper/17/66%EA%B0%95%EB%8C%80%EC%9D%BC.pdf'),
 ]
 start(7,'Why 2N? Comparison with N+1 alternatives')
 p('comparison/compare_topologies.py keeps everything upstream of the UPS input feeders identical and changes only the UPS-to-rack distribution. It compares the 2N design with distributed redundant (three to make two, 750 kVA and right-sized 600 kVA frames), a 2+1 catcher with a static transfer switch on every PDU, and parallel N+1 with three modules on one output switchboard. Every UPS battery is sized for ten minutes at its worst load after any single UPS failure.')
@@ -133,12 +143,31 @@ rows=[['']+[n for _,n in order],
  ['Availability, nines']+[cell(k,'nines','.2f') for k,_ in order],
  ['Spare-unavailable fault']+[f"{cmp_out[(k,'GA_fault_spare_unavailable')]['first_unserved_IT_s']} s" for k,_ in order]]
 tab(rows,[118,77,77,77,77,77])
-p('Availability comes from exact state enumeration with IEEE 493-2007 Table 10-4 failure rates and repair times [16]. With dual-corded racks, 2N and distributed redundant tie, as they do in Gold Book Table 8-1. The catcher loses about 0.4 nines to its series STSs. Parallel N+1 loses almost four, because its single input ATS and output board sit behind both cords. These nines count independent failures only, so they rank designs rather than predict site outages. UPS, battery, PDU and switchgear unit costs are planning assumptions pending budgetary quotes.')
+p('Availability comes from exact state enumeration with IEEE 493-2007 Table 10-4 failure rates and repair times [16]. With dual-corded racks, 2N and distributed redundant tie, as they do in Gold Book Table 8-1. The catcher loses about 0.4 nines to its series STSs. Parallel N+1 loses almost four, because its single input ATS and output board sit behind both cords. These nines count independent failures only, so they rank designs rather than predict site outages; page 8 adds common-cause failures. UPS, battery, PDU and switchgear unit costs are planning assumptions pending budgetary quotes.')
 p('Recommendation','sub')
 p(f"Keep 2N at 1 MW. Distributed redundant with 600 kVA frames matches its modeled availability for {abs(float(cmp['DR600']['cost_vs_2N_percent'])):.1f}% less critical-power capex and {float(cmp['2N']['loss_kw_half'])-float(cmp['DR600']['loss_kw_half']):.1f} kW lower losses at half load. In exchange it gives up 1,200 s of double-contingency ride-through for about 900 s unless the batteries are enlarged, and it needs rack-to-UPS load management. It becomes the better choice as the hall grows. The catcher does not pay off with only two blocks, and parallel N+1 undoes the benefit of dual cords. Details are in design/topology_comparison.md.")
-start(8,'References')
+start(8,'Generator load acceptance and common-cause failures')
+p('generator/load_acceptance.py screens every load step in the traces against ISO 8528-5 class G3 (frequency dip 7%, voltage dip 15%) [19, 20]. Voltage dip uses Cat\'s 0.6 pf motor-starting curve for EM7601, checked against X\'d = 0.154 [18]. Cat publishes no frequency-dip data, so frequency is scaled from G3 at an assumed 25% largest step (BMEP 2,820 kPa). A trip uses the swing equation with the published rotor inertia.')
+def ev(name,case='normal_N_plus_one',src=None):
+    return next(r for r in (src or gls) if r['case']==case and r['event'].startswith(name))
+grow=[['Event (per running set)','Step','V dip','f dip (est.)','Verdict']]
+for lab,r in [('Compressor start, ICF inrush',ev('CH01')),
+              ('Set trips at 285 s, 100 ms shed',ev('Running set','running_generator_trip')),('Walk-in defeated at transfer',ev('Walk-in defeated')),
+              ('Trip with 50 ms shed + UPS limit 85%',ev('FIX','running_generator_trip',gfx)),('Stagger ATS-B 10 s (walk-in defeated)',ev('FIX: stagger',src=gfx))]:
+    grow.append([lab,f"{float(r['step_percent']):.1f}%",f"{float(r['voltage_dip_percent']):.1f}%",f"{float(r['frequency_dip_estimate_percent']):.1f}%",r['verdict']])
+tab(grow,[190,55,55,70,131])
+p('The normal sequence passes G3 easily. A running-set trip does not: the survivor carries 141% to 161% of rating until the 100 ms shed opens and loses 6 to 9% of speed. A 50 ms hardwired shed plus a UPS input-current limit until G3 is on line fixes it for 2.2 kWh of battery.')
+p('Common-cause failures','sub')
+p('comparison/common_cause.py adds beta-factor events to the IEEE 493 model: generators 2.1% [23], chillers and pumps 2.42% [21], ATSs and UPS modules 5%, controls and passive gear 2% (IEC 61508-6 ranges [22]), utility 10% (assumption).')
+crow=[['Rack availability, nines','Independent','Beta low','Beta base','Beta high']]
+for k,n in [('2N','2N (current)'),('DR600','DR 3 x 600'),('CATCHER','Catcher 2+1'),('PARALLEL','Parallel N+1')]:
+    crow.append([n]+[f"{float(ccs[k]['nines_'+lv]):.2f}" for lv in ('independent','low','base','high')])
+tab(crow,[150,85,85,85,96])
+top2=sorted((r for r in ccg if r['topology']=='2N'),key=lambda r:-float(r['added_downtime_min_per_year']))[:2]
+p(f"Common cause costs 2N about three nines, and the dual-path options converge. The UPS pair (+{float(top2[0]['added_downtime_min_per_year']):.2f} min/yr) and main ATSs (+{float(top2[1]['added_downtime_min_per_year']):.2f} min/yr) dominate, so A/B vendor and firmware diversity buys more than topology. Cooling now limits the hall: {float(ccs['2N']['powered_and_cooled_nines_base']):.2f} nines powered and cooled.")
+start(9,'References')
 p('Equipment data are manufacturer catalog or manual values used as preliminary candidates. Study assumptions (impedances, cable lengths, restart times, generator reactance) are stated where they are used and are not taken from these sources.')
-style.add(ParagraphStyle('ref',fontName='Helvetica',fontSize=8.8,leading=11.6,textColor=colors.HexColor('#223842'),leftIndent=20,firstLineIndent=-20,spaceAfter=5))
+style.add(ParagraphStyle('ref',fontName='Helvetica',fontSize=8.3,leading=10.6,textColor=colors.HexColor('#223842'),leftIndent=20,firstLineIndent=-20,spaceAfter=3))
 for i,(t,u) in enumerate(refs,1):
     items.append(Paragraph(f'[{i}]&nbsp;&nbsp;{t}'+(f' <link href="{u}" color="#11756f">{u.replace("&","&amp;")}</link>' if u else ''),style['ref']))
 def footer(c,d):

@@ -1,0 +1,9 @@
+group,members,beta_low,beta_base,beta_high,source
+utility,NA NB,0.0,0.1,0.3,"Assumption: one utility, shared weather and transmission"
+generator,G1 G2 G3,0.01,0.021,0.05,"EDG alpha-2, CCCG 2 (ICDE data, KNS 2017); includes shared fuel"
+gen_bus,GA GB,0.005,0.02,0.05,IEC 61508-6 D.4 logic subsystem: paralleling controls and 87B
+main_ats,PA PB,0.01,0.05,0.1,IEC 61508-6 D.4 final elements: same ATS model and controller
+ups,U/M*,0.01,0.05,0.1,IEC 61508-6 D.4 final elements: same UPS model and firmware
+out_board,O*,0.01,0.02,0.1,"IEC 61508-6 D.4 final elements, passive switchboards"
+cord,C*,0.01,0.02,0.1,"IEC 61508-6 D.4 final elements, passive PDUs and panels"
+"chillers, primary pumps","CH01-03, PP01-03",0.01,0.0242,0.1,"INL/EXT-21-62940 Rev.1 ALL-MDP-FR-NR alpha2+alpha3, CCCG 3"

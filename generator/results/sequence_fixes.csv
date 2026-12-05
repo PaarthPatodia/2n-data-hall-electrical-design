@@ -1,0 +1,5 @@
+case,event,time_s,sets_online,load_before_kw_per_set,step_kw_per_set,step_kva_per_set,step_percent,load_after_percent,voltage_dip_percent,voltage_dip_xd_check_percent,frequency_dip_estimate_percent,frequency_recovery_estimate_s,overload_swing_drop_percent,verdict,note
+running_generator_trip,FIX: 50 ms shed + UPS input limit 85% until G3 is on line,285,1,884.604,144.713,146.175,11.577,82.345,1.359,1.419,6.246,1.389,3.004,PASS G3,Batteries carry 178 kW for 45 s (2.2 kWh of 338 kWh IT battery)
+trip_during_tank_recharge,FIX: 50 ms shed + UPS input limit 90% until G3 is on line,420,1,1006.431,82.082,82.911,6.567,87.081,0.771,0.81,6.253,0.788,4.414,PASS G3,Batteries carry 118 kW for 45 s (1.5 kWh of 338 kWh IT battery)
+normal_N_plus_one,FIX: stagger main ATS-B transfer 10 s after ATS-A,30,2,0.0,301.726,317.942,24.138,24.138,2.989,3.036,6.759,2.897,0.0,PASS G3,Even with walk-in defeated each block is half the hall; path B rides its battery 10 s longer
+normal_N_plus_one,"FIX: retransfer path A, then path B 60 s later",,2,1006.431,-503.215,546.973,-40.257,40.257,,,,,0.0,VENDOR DATA,Halves each rejection to about 40% of rating; confirm with Cat 100% rejection test data
