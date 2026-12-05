@@ -26,3 +26,14 @@
 * Giga Energy pad-mount transformer catalog list prices (2,500 kVA from $88,000; 2,000 kVA from $79,000). https://www.gigaenergy.com/shop/2500-kva-3-phase-padmount-transformer
 * Cushman & Wakefield, 2026 Data Center Development Cost Guide: average greenfield cost $17.6M per MW (context for the size of the capex differences). https://www.cushmanwakefield.com/en/united-states/insights/data-center-development-cost-guide
 * Eaton 9395XC frame ratings 750–1,500 kVA, from the installation manual already listed above. UPS, battery, PDU, STS, ATS and switchboard unit costs are planning assumptions pending budgetary quotes.
+
+## Generator load acceptance and common-cause references (generator/, comparison/common_cause.py)
+* Caterpillar D1250 GC generator data, package EM7601, frame E3875L4 (dated 2026-03-30): X'd 0.1539, X''d 0.0726, T'd 0.271 s, rotor inertia 24.32 kg m², motor starting kVA vs % dip at 0.6 pf, BMEP 409 psi. In the D1250 GC submittal: https://www.depco.com/wp-content/uploads/2026/05/D1250GC-Submittal.pdf
+* Caterpillar D1250 GC spec sheet LEHE20274: "Conforms to ISO 8528-5 G3 load acceptance requirements", "Accepts 100% block load in one step", "Meets NFPA 110 start time & block load requirements". No frequency-dip data is published.
+* Caterpillar white paper LEXE22885-00 (2024), Transient Performance Specifications for Diesel Generator Sets (ISO 8528-5 load steps from BMEP; worked example 0-37-63-84-100%). https://www.cat.com/en_US/by-industry/electric-power/Articles/White-papers/transient-performance-specifications-for-diesel-generator-sets.html
+* ISO 8528-5 Table 4, class G3: frequency dip 7%, recovery 3 s; voltage dip 15%, recovery 4 s; 100% rejection +10% f, +20% V. Cross-checked in Cummins, Transient Performance of Generating Sets. https://mart.cummins.com/imagelibrary/data/assetfiles/0058629.pdf
+* INL/EXT-21-62940 Rev. 1, CCF Parameter Estimations 2020 Update (ALL-MDP-FR-NR alpha factors). https://nrcoe.inl.gov/publicdocs/CCF/ccfparamest2020rev1.pdf
+* INL/EXT-21-65055, Industry-Average Performance for Components, 2020 (EDG-FTS 2.22E-3/d, EDG-FTLR 3.31E-3/h, CHL-FTR-NR 3.87E-5/h, MDP-FTR-NR 2.26E-6/h). https://nrcoe.inl.gov/publicdocs/AvgPerf/AvgPara2020.pdf
+* D. Kang et al., Estimation of Alpha Factor Parameters for Emergency Diesel Generator, KNS 2017 (EDG alpha-2 = 0.021, CCCG 2). https://www.kns.org/files/pre_paper/17/66%EA%B0%95%EB%8C%80%EC%9D%BC.pdf
+* IEC 61508-6:2010 Annex D Table D.4 (beta 0.5-5% logic, 1-10% sensors and final elements), as summarised in SINTEF A26922 (2015), which also reports field betas of 11-20% for final elements. https://www.sintef.no/globalassets/project/pds/reports/sintef-a26922-common-cause-failures-in-safety-instrumented-systems-beta....pdf
+* Utility common-cause beta (10%), tank/header outage rate (0.001-0.05/yr), chiller and pump repair time (24 h), shed time (100 ms) and the 25% G3 step are study assumptions.

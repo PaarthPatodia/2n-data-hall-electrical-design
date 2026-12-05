@@ -1,0 +1,11 @@
+item,value
+set_kw,1250.0
+set_kva,1563.0
+xd_transient_pu,0.154
+Td_transient_s,0.271
+rotor_inertia_kgm2,24.32
+inertia_constant_H_s,0.346
+bmep_kpa,2819.956
+g3_step_assumed,0.25
+shed_time_s,0.1
+chiller_start_kva,502.665

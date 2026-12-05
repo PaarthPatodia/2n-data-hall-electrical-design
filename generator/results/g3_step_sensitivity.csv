@@ -1,0 +1,4 @@
+g3_step_percent,events,pass_g3,nfpa110_only,overload,vendor_data,fixed_sequence_all_g3
+20.0,32,26,4,0,2,False
+25.0,32,27,3,0,2,True
+37.0,32,27,3,0,2,True
