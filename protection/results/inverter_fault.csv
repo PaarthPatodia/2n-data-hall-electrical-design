@@ -1,0 +1,4 @@
+device,fault_bus,inverter_fault_a,device_current_a,device_clear_max_s,clears_within_300ms,ups_output_breaker_min_s,selective_with_ups_output
+PDU-P-A1,A_PDU1_480,2256,2256,7.073,NO,79.22,YES
+PDU-S-A1,A_RPP1_415,2609,2609,0.1,YES,79.22,YES
+R01-A,A_R01_415,2609,2609,0.025,YES,79.22,YES

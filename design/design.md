@@ -39,4 +39,8 @@ The electrical A/B paths, sectionalized generator bus and dual mechanical UPS ha
 
 ## Load flow and fault study
 
-study/network_study.py (pandapower) solves five operating cases and an IEC 60909 three-phase fault at every bus for 100/250/500 MVA utility strength and the two-generator mode, with hand checks against a simplified ANSI/IEEE first-cycle method. Impedances, lengths, generator X''d = 0.15 and candidate interrupting ratings (25 kA at 13.8 kV, 65 kA at 480 V, 25 kA at 415 V) are study assumptions. Results are in study/results/ and on report page 5. The study replaces the earlier 52.3 kA infinite-source screen; the workbook Review sheet now quotes the study result.
+study/network_study.py (pandapower) solves five operating cases and an IEC 60909 three-phase fault at every bus for 100/250/500 MVA utility strength and the two-generator mode, with a model set-up check (hand_checks) and an independent per-unit hand calculation (study/hand_calc.py). The generator uses Cat D1250 GC alternator data (X''d = 0.0726 pu, X/R 6.0); two-set fault current at GA is 53.3 kA. Impedances, lengths and candidate interrupting ratings (25 kA at 13.8 kV, 65 kA at 480 V, 25 kA at 415 V) are study assumptions. Results are in study/results/ and on report page 5. The study replaces the earlier 52.3 kA infinite-source screen; the workbook Review sheet now quotes the study result.
+
+## Protection coordination and arc flash
+
+Eaton Magnum PXR, Power Defense and EDR-5000 settings, selectivity in utility, generator and inverter modes, and an IEEE 1584-2018 arc-flash study are in [protection.md](protection.md). Two coordination gaps remain (close-in RPP faults above 7.15 kA, and one-generator operation), both with stated mitigations. Maintenance mode (ARMS) is required by NEC 240.87 on the 1,200 A and larger breakers and cuts switchboard incident energy by about 90 %.

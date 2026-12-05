@@ -1,0 +1,51 @@
+upstream,downstream,fault_bus,case,max_fault_ka,selective_to_ka,method,min_margin_s,result,note
+52-UA,52-TA,A_MAIN_ATS_480,"utility, 500 MVA",50.2,50.2,TCC band comparison,0.387,SELECTIVE,MV relay over 480 V main (through-fault reflected to 13.8 kV)
+52-TA,UPS-IN-A,A_UPS_IN_480,"utility, 500 MVA",46.77,46.77,TCC band comparison,0.07,SELECTIVE,
+52-TA,BYP-A,A_UPS_OUT_480,"utility, 500 MVA",46.77,46.77,TCC band comparison,0.07,SELECTIVE,
+52-TA,CH-A,A_CH01_480,"utility, 500 MVA",24.74,24.74,TCC band comparison,0.12,SELECTIVE,
+52-TA,MU-IN-A,A_MU_IN_480,"utility, 500 MVA",31.97,31.97,TCC band comparison,0.27,SELECTIVE,
+UPS-OUT-A,PDU-P-A1,A_PDU1_480,"utility, 500 MVA",34.09,34.09,TCC band comparison,0.06,SELECTIVE,UPS in static bypass
+UPS-OUT-A,PDU-P-A1,A_PDU1_480,"generator, 2 sets, first cycle",33.17,33.17,TCC band comparison,0.06,SELECTIVE,UPS in static bypass
+UPS-OUT-A,PDU-P-A1,A_PDU1_480,"generator, 2 sets, sustained 300 %",10.06,10.06,TCC band comparison,0.06,SELECTIVE,UPS in static bypass
+UPS-OUT-A,PDU-P-A1,A_PDU1_480,"generator, 1 set, sustained 300 %",5.32,5.32,TCC band comparison,13.498,SELECTIVE,UPS in static bypass
+BYP-A,PDU-P-A1,A_PDU1_480,"utility, 500 MVA",34.09,34.09,TCC band comparison,0.1,SELECTIVE,UPS in static bypass
+BYP-A,PDU-P-A1,A_PDU1_480,"generator, 2 sets, first cycle",33.17,33.17,TCC band comparison,0.1,SELECTIVE,UPS in static bypass
+BYP-A,PDU-P-A1,A_PDU1_480,"generator, 2 sets, sustained 300 %",10.06,10.06,TCC band comparison,0.1,SELECTIVE,UPS in static bypass
+BYP-A,PDU-P-A1,A_PDU1_480,"generator, 1 set, sustained 300 %",5.32,5.32,TCC band comparison,13.498,SELECTIVE,UPS in static bypass
+PDU-P-A1,R01-A,A_RPP1_415,"utility, 500 MVA",8.55,7.15,TCC band comparison,-0.005,GAP,through the PDU transformer; fault at the RPP bus
+PDU-P-A1,R01-A,A_RPP1_415,"generator, 2 sets, first cycle",8.5,7.11,TCC band comparison,-0.005,GAP,through the PDU transformer; fault at the RPP bus
+PDU-P-A1,R01-A,A_RPP1_415,"generator, 2 sets, sustained 300 %",5.63,5.63,TCC band comparison,0.035,SELECTIVE,through the PDU transformer; fault at the RPP bus
+PDU-P-A1,R01-A,A_RPP1_415,"generator, 1 set, sustained 300 %",3.93,3.93,TCC band comparison,2.153,SELECTIVE,through the PDU transformer; fault at the RPP bus
+PDU-S-A1,R01-A,A_RPP1_415,"utility, 500 MVA",8.55,8.55,"Eaton tested table, selective to 12 kA",-0.005,SELECTIVE,Eaton tested selectivity table
+PDU-S-A1,R01-A,A_RPP1_415,"generator, 2 sets, first cycle",8.5,8.5,"Eaton tested table, selective to 12 kA",-0.005,SELECTIVE,Eaton tested selectivity table
+PDU-S-A1,R01-A,A_RPP1_415,"generator, 2 sets, sustained 300 %",5.63,5.63,"Eaton tested table, selective to 12 kA",0.035,SELECTIVE,Eaton tested selectivity table
+PDU-S-A1,R01-A,A_RPP1_415,"generator, 1 set, sustained 300 %",3.93,3.93,"Eaton tested table, selective to 12 kA",0.035,SELECTIVE,Eaton tested selectivity table
+QG1,GF-A,A_MAIN_ATS_480,"generator, 2 sets, first cycle",48.49,48.49,TCC band comparison,0.07,SELECTIVE,generator breaker carries its own set only
+QG1,GF-A,A_MAIN_ATS_480,"generator, 2 sets, sustained 300 %",11.05,11.05,TCC band comparison,0.07,SELECTIVE,generator breaker carries its own set only
+QG1,GF-A,A_MAIN_ATS_480,"generator, 1 set, sustained 300 %",5.58,4.17,TCC band comparison,-104.94,GAP,generator breaker carries its own set only
+QT,GF-A,A_MAIN_ATS_480,"generator, 2 sets, first cycle",48.49,48.49,TCC band comparison,0.07,SELECTIVE,tie carries the GB set only
+QT,GF-A,A_MAIN_ATS_480,"generator, 2 sets, sustained 300 %",11.05,11.05,TCC band comparison,0.07,SELECTIVE,tie carries the GB set only
+QT,GF-A,A_MAIN_ATS_480,"generator, 1 set, sustained 300 %",5.58,4.17,TCC band comparison,-104.94,GAP,tie carries the GB set only
+GF-A,UPS-IN-A,A_UPS_IN_480,"generator, 2 sets, first cycle",45.25,45.25,TCC band comparison,0.014,SELECTIVE,
+GF-A,UPS-IN-A,A_UPS_IN_480,"generator, 2 sets, sustained 300 %",10.87,10.87,TCC band comparison,0.014,SELECTIVE,
+GF-A,UPS-IN-A,A_UPS_IN_480,"generator, 1 set, sustained 300 %",5.54,5.54,TCC band comparison,26.27,SELECTIVE,
+GF-A,BYP-A,A_UPS_OUT_480,"generator, 2 sets, first cycle",45.25,45.25,TCC band comparison,0.014,SELECTIVE,
+GF-A,BYP-A,A_UPS_OUT_480,"generator, 2 sets, sustained 300 %",10.87,10.87,TCC band comparison,0.014,SELECTIVE,
+GF-A,BYP-A,A_UPS_OUT_480,"generator, 1 set, sustained 300 %",5.54,5.54,TCC band comparison,23.822,SELECTIVE,
+GF-A,CH-A,A_CH01_480,"generator, 2 sets, first cycle",24.21,24.21,TCC band comparison,0.064,SELECTIVE,
+GF-A,CH-A,A_CH01_480,"generator, 2 sets, sustained 300 %",9.22,9.22,TCC band comparison,0.064,SELECTIVE,
+GF-A,CH-A,A_CH01_480,"generator, 1 set, sustained 300 %",5.09,5.09,TCC band comparison,50.18,SELECTIVE,
+GF-A,MU-IN-A,A_MU_IN_480,"generator, 2 sets, first cycle",31.15,31.15,TCC band comparison,0.214,SELECTIVE,
+GF-A,MU-IN-A,A_MU_IN_480,"generator, 2 sets, sustained 300 %",9.89,9.89,TCC band comparison,0.214,SELECTIVE,
+GF-A,MU-IN-A,A_MU_IN_480,"generator, 1 set, sustained 300 %",5.27,5.27,TCC band comparison,46.93,SELECTIVE,
+QG1,UPS-IN-A,A_UPS_IN_480,"generator, 2 sets, first cycle",45.25,45.25,TCC band comparison,0.15,SELECTIVE,generator breaker must not trip for a switchboard feeder fault
+QG1,UPS-IN-A,A_UPS_IN_480,"generator, 2 sets, sustained 300 %",10.87,10.87,TCC band comparison,0.15,SELECTIVE,generator breaker must not trip for a switchboard feeder fault
+QG1,UPS-IN-A,A_UPS_IN_480,"generator, 1 set, sustained 300 %",5.54,5.54,TCC band comparison,0.15,SELECTIVE,generator breaker must not trip for a switchboard feeder fault
+QG1,BYP-A,A_UPS_OUT_480,"generator, 2 sets, first cycle",45.25,45.25,TCC band comparison,0.15,SELECTIVE,
+QG1,BYP-A,A_UPS_OUT_480,"generator, 2 sets, sustained 300 %",10.87,10.87,TCC band comparison,0.15,SELECTIVE,
+QG1,BYP-A,A_UPS_OUT_480,"generator, 1 set, sustained 300 %",5.54,4.22,TCC band comparison,-31.944,GAP,
+QG1,CH-A,A_CH01_480,"generator, 2 sets, first cycle",24.21,24.21,TCC band comparison,0.35,SELECTIVE,
+QG1,CH-A,A_CH01_480,"generator, 2 sets, sustained 300 %",9.22,9.22,TCC band comparison,0.35,SELECTIVE,
+QG1,CH-A,A_CH01_480,"generator, 1 set, sustained 300 %",5.09,5.09,TCC band comparison,0.2,SELECTIVE,
+BYP-A,UPS-OUT-A,,all,,,not required,,SAME SCOPE,both only feed the UPS-A output bus
+PDU-P-A1,PDU-S-A1,,all,,,not required,,SAME SCOPE,primary and secondary of the same PDU transformer
